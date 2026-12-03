@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#168b45">
+
+<title>Gasoil-Control | Control de combustible rural</title>
+
+<meta name="description" content="Controlá el consumo de gasoil de tus máquinas agrícolas, las cargas, las cisternas y los gastos de tu empresa.">
+
+<style>
+:root {
+  --verde: #168b45;
+  --verde-claro: #20a653;
+  --negro: #151b18;
+  --gris: #f3f6f3;
+  --texto: #303a34;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--texto);
+  line-height: 1.6;
+  background: white;
+}
+
+header {
+  background: var(--negro);
+  color: white;
+  padding: 17px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #32c76b;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #10271a, #168b45);
+  color: white;
+  padding: 90px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: #70e69a;
+}
+
+.hero p {
+  font-size: 19px;
+  max-width: 720px;
+  margin: 0 auto 30px;
+  color: #e5f5e9;
+}
+
+.btn {
+  display: inline-block;
+  background: #21b65b;
+  color: white;
+  padding: 15px 27px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 6px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #128a40;
+  transform: translateY(-2px);
+}
+
+.btn-secundario {
+  background: transparent;
+  border: 2px solid white;
+}
+
+section {
+  padding: 70px 7%;
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.titulo h2 {
+  font-size: 32px;
+  color: var(--negro);
+  margin-bottom: 10px;
+}
+
+.titulo p {
+  color: #68746c;
+}
+
+.beneficios {
+  background: var(--gris);
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 27px;
+  border-radius: 13px;
+  border: 1px solid #e2e9e3;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+}
+
+.tarjeta .icono {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.tarjeta h3 {
+  color: var(--verde);
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.tarjeta p {
+  font-size: 15px;
+  color: #606b63;
+}
+
+.funciones {
+  background: white;
+}
+
+.lista {
+  max-width: 850px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+}
+
+.item {
+  padding: 17px;
+  background: var(--gris);
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.item span {
+  color: var(--verde);
+  margin-right: 8px;
+}
+
+.como-funciona {
+  background: var(--gris);
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.paso {
+  padding: 25px;
+}
+
+.numero {
+  background: var(--verde);
+  color: white;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 auto 15px;
+}
+
+.precio {
+  text-align: center;
+  background: white;
+}
+
+.precio-caja {
+  max-width: 420px;
+  margin: auto;
+  padding: 35px;
+  border: 2px solid var(--verde);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.precio-caja h3 {
+  font-size: 23px;
+}
+
+.valor {
+  color: var(--verde);
+  font-size: 38px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.contacto {
+  background: var(--negro);
+  color: white;
+  text-align: center;
+}
+
+.contacto h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.contacto p {
+  color: #d2ddd5;
+  margin-bottom: 20px;
+}
+
+footer {
+  background: #0b100d;
+  color: #aab5ad;
+  padding: 25px 6%;
+  text-align: center;
+  font-size: 13px;
+}
+
+.whatsapp-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #20c765;
+  color: white;
+  padding: 14px 19px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,.25);
+  z-index: 100;
+}
+
+@media(max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .titulo h2 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🚜 GASOIL-<span>CONTROL</span></div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#beneficios">Beneficios</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#precio">Precio</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+
+  <h1>Controlá cada litro de gasoil de tu <span>empresa rural</span></h1>
+
+  <p>
+    La herramienta que necesitás para controlar las cargas,
+    el consumo de tus máquinas, el stock de combustible
+    y los gastos de tu contratista rural.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/5493584602689?text=Hola%2C%20quiero%20conocer%20Gasoil-Control"
+     target="_blank">
+     CONSULTAR POR WHATSAPP
+  </a>
+
+  <a class="btn btn-secundario" href="#funciones">
+    CONOCER LA APLICACIÓN
+  </a>
+
+</section>
+
+<section class="beneficios" id="beneficios">
+
+  <div class="titulo">
+    <h2>Tomá el control de tu combustible</h2>
+    <p>Más información, más organización y mayor control de tu negocio.</p>
+  </div>
+
+  <div class="grilla">
+
+    <div class="tarjeta">
+      <div class="icono">⛽</div>
+      <h3>Control de cargas</h3>
+      <p>Registrá cada carga de gasoil por máquina, con litros, fecha y datos del trabajo.</p>
+    </div>
+
+    <div class="tarjeta">
+      <div class="icono">📊</div>
+      <h3>Control de consumo</h3>
+      <p>Consultá cuánto combustible consume cada máquina y analizá sus movimientos.</p>
+    </div>
+
+    <div class="tarjeta">
+      <div class="icono">🛢️</div>
+      <h3>Control de stock</h3>
+      <p>Controlá los litros disponibles en tus cisternas y recibí alertas de bajo stock.</p>
+    </div>
+
+    <div class="tarjeta">
+      <div class="icono">💰</div>
+      <h3>Control de gastos</h3>
+      <p>Registrá los gastos relacionados con el combustible y consultá sus importes.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="funciones" id="funciones">
+
+  <div class="titulo">
+    <h2>Todo lo que necesitás en una aplicación</h2>
+    <p>Diseñada para el trabajo diario del contratista rural.</p>
+  </div>
+
+  <div class="lista">
+
+    <div class="item"><span>✔</span> Cargas por máquina</div>
+    <div class="item"><span>✔</span> Historial de cargas</div>
+    <div class="item"><span>✔</span> Control de consumo</div>
+    <div class="item"><span>✔</span> Control de cisternas</div>
+    <div class="item"><span>✔</span> Registro de maquinistas</div>
+    <div class="item"><span>✔</span> Gestión de empleados</div>
+    <div class="item"><span>✔</span> Informes y estadísticas</div>
+    <div class="item"><span>✔</span> Reportes por lote y trabajo</div>
+    <div class="item"><span>✔</span> Exportación a Excel</div>
+    <div class="item"><span>✔</span> Registro de gastos</div>
+    <div class="item"><span>✔</span> Registro fotográfico de cargas</div>
+    <div class="item"><span>✔</span> Copias de seguridad</div>
+
+  </div>
+</section>
+
+<section class="como-funciona">
+
+  <div class="titulo">
+    <h2>Simple de utilizar</h2>
+    <p>Organizá el combustible de tu empresa desde tu celular Android.</p>
+  </div>
+
+  <div class="pasos">
+
+    <div class="paso">
+      <div class="numero">1</div>
+      <h3>Registrá tus máquinas</h3>
+      <p>Cargá tus equipos, campos, cisternas y personal.</p>
+    </div>
+
+    <div class="paso">
+      <div class="numero">2</div>
+      <h3>Registrá cada carga</h3>
+      <p>Los maquinistas pueden informar los litros cargados.</p>
+    </div>
+
+    <div class="paso">
+      <div class="numero">3</div>
+      <h3>Consultá tus informes</h3>
+      <p>Revisá consumos, movimientos, stock y gastos.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="precio" id="precio">
+
+  <div class="titulo">
+    <h2>Una inversión para organizar tu empresa</h2>
+    <p>Suscripción mensual.</p>
+  </div>
+
+  <div class="precio-caja">
+    <h3>GASOIL-CONTROL</h3>
+    <div class="valor">$29.600</div>
+    <p>Por mes</p>
+    <p>Control de combustible para tu empresa rural.</p>
+
+    <a class="btn"
+       href="https://wa.me/5493584602689?text=Hola%2C%20quiero%20contratar%20Gasoil-Control"
+       target="_blank">
+       QUIERO CONTRATAR
+    </a>
+  </div>
+
+</section>
+
+<section class="contacto" id="contacto">
+
+  <h2>¿Querés conocer Gasoil-Control?</h2>
+
+  <p>
+    Escribinos y te mostramos cómo funciona.
+    Empezá a tener el control del combustible de tu empresa.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/5493584602689?text=Hola%2C%20quiero%20una%20demostracion%20de%20Gasoil-Control"
+     target="_blank">
+     📲 HABLAR POR WHATSAPP
+  </a>
+
+</section>
+
+<footer>
+  <p><strong>GASOIL-CONTROL</strong></p>
+  <p>Control inteligente de combustible para el campo.</p>
+  <p>© 2026 Gasoil-Control. Todos los derechos reservados.</p>
+</footer>
+
+<a class="whatsapp-flotante"
+   href="https://wa.me/5493584602689?text=Hola%2C%20quiero%20informacion%20sobre%20Gasoil-Control"
+   target="_blank">
+   WhatsApp
+</a>
+
+</body>
+      </html>
+      
