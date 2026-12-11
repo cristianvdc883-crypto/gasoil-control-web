@@ -292,8 +292,10 @@ const {filas,local}=await cargasDe(m);
 if(!filas.length)return $('xSt').textContent='No hay cargas en ese período.';
 filas.sort((a,b)=>a.f.localeCompare(b.f));
 const tot=Math.round(filas.reduce((a,r)=>a+r.l,0)*100)/100;
+const precioGuardado=parseFloat(localStorage.getItem('precioLitro'));
+const precioRef=Number.isFinite(precioGuardado)&&precioGuardado>0?precioGuardado:null;
 filas.forEach(r=>{r.sitioN=r.sitio?nSit(r.sitio):''});
-bajarBin(armarXlsx(filas,tot),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','gasoil-'+(m||'historial-'+nowLocal().slice(0,10))+'.xlsx');
+bajarBin(armarXlsx(filas,tot,precioRef),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','gasoil-'+(m||'historial-'+nowLocal().slice(0,10))+'.xlsx');
 $('xSt').textContent=filas.length+' cargas · '+tot.toLocaleString('es-AR')+' L en total'+(local?' (sin señal: solo lo que hay en este celular)':'');
 };
 }
