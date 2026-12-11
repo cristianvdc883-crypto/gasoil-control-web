@@ -222,6 +222,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 
 
+/* Carga directa: formulario visible como en la referencia seleccionada */
+.load-form{display:block!important;margin-top:12px;padding:18px 17px;border-radius:18px}
+.load-photo-action{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:13px}
+.load-photo-action .sec{flex:1 1 190px;width:auto;margin:0;background:var(--card);font-size:13px;padding:10px}
+.load-photo-action .chip{font-size:12px;white-space:nowrap}
+.load-form-head h3{font-size:17px;color:var(--tx);text-transform:none;letter-spacing:-.2px;margin:4px 0}
+.load-form-head p{margin:0 0 10px;color:var(--mu);font-size:13px}
+#v-cargar #cancel{margin-top:8px}
+
 /* Pantalla de carga: operación rápida, jerarquía clara y campos originales intactos */
 .load-heading{margin:4px 0 20px;padding:4px 2px}
 .load-heading h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}
@@ -549,15 +558,9 @@ h1:before{background:#55c477;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
  <button type="button" id="loadTabHistorial" data-loadpane="historial" aria-controls="loadHistoryPane" aria-pressed="false">Historial</button>
 </div>
 <div id="loadRegisterPane" aria-labelledby="loadTabRegistro">
-<div class="load-capture">
- <div class="load-capture-icon">▣</div>
- <div class="load-capture-copy"><b>Comenzar con una foto</b><span>Fotografiá el surtidor para facilitar la lectura de litros.</span></div>
- <button class="big" id="btnFoto">📷 FOTO AL SURTIDOR</button>
- <input type="file" id="file" accept="image/*" capture="environment" class="hide" aria-label="Foto del surtidor para leer litros u horómetro">
- <button class="sec" id="sinFoto">Cargar manualmente sin foto</button>
-</div>
-<div class="card hide load-form" id="form">
+<div class="card load-form" id="form">
  <div class="load-form-head"><div class="dashboard-kicker">DETALLE DE LA OPERACIÓN</div><h3>Datos de la carga</h3><p>Completá los datos y revisalos antes de guardar.</p></div>
+ <div class="load-photo-action"><button class="sec" id="btnFoto" type="button">📷 Leer desde foto (comprobante / surtidor)</button><input type="file" id="file" accept="image/*" capture="environment" class="hide" aria-label="Foto del surtidor para leer litros u horómetro"><button class="chip" id="sinFoto" type="button">Nueva carga manual</button></div><h3>Datos de la carga</h3><p>Completá los datos y revisalos antes de guardar.</p></div>
  <img class="prev" id="prev" alt="">
  <div class="st" id="st" role="status" aria-live="polite" aria-atomic="true"></div>
  <div class="load-field-primary"><label for="litros">Litros cargados</label><div class="load-litres-wrap"><input id="litros" type="number" aria-required="true" required min="0.01" inputmode="decimal" step="0.01" placeholder="0.00"><span>L</span></div><div class="chips" id="chips"></div></div>
@@ -572,7 +575,7 @@ h1:before{background:#55c477;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
  </div>
  <label for="fecha">Fecha y hora</label><input id="fecha" type="datetime-local" required>
  <button class="big" id="guardar" style="margin-top:20px;padding:16px;font-size:17px">✔ GUARDAR CARGA</button>
- <button class="sec" id="cancel">Cancelar</button>
+ <button class="sec" id="cancel">Limpiar formulario</button>
 </div>
 </div>
 <div id="loadHistoryPane" class="hide" aria-labelledby="loadTabHistorial">
