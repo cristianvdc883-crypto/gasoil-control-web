@@ -1,0 +1,15 @@
+{
+  "name": "Gasoil Campo",
+  "short_name": "Gasoil",
+  "description": "Control personal de carga de gasoil por equipo",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e9e4a",
+  "theme_color": "#1e9e4a",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
