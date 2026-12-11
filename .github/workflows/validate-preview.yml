@@ -1,0 +1,31 @@
+name: Validate Gasoil Campo preview
+on:
+  push:
+    branches:
+      - pruebas/gasoil-campo-web
+  workflow_dispatch:
+jobs:
+  syntax-and-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          for file in *.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+      - name: Validate manifest JSON
+        run: python -m json.tool manifest.json >/dev/null
+      - name: Verify local script and icon references
+        run: |
+          test -f icon.svg
+          grep -q 'icon.svg' manifest.json
+          grep -q 'gasoil-shell-v20' sw.js
+          for file in app.js admin.js plat.js cuenta.js instalar.js pago.js alertas.js resumen.js reporte.js; do
+            test -f "$file"
+          done
+          echo "Local app assets found."
