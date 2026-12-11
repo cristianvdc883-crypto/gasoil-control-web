@@ -44,7 +44,7 @@ function pintar(){
   const card=document.querySelector('#v-resumen .card');
   if(!card)return;
   let box=$('alertasBox');
-  if(!box){box=document.createElement('div');box.id='alertasBox';card.insertBefore(box,card.firstChild)}
+  if(!box){box=document.createElement('div');box.id='alertasBox';(document.getElementById('dashboardAlerts')||card).appendChild(box)}
   const al=alertasStock().concat(alertasConsumo());
   box.innerHTML='<h3 style="margin-top:0">Alertas</h3>'
     +(al.length?al.map(a=>`<div class="row" style="border-left:4px solid ${a.c};padding-left:10px"><div style="font-size:14px">${esc(a.t)}</div></div>`).join(''):'<div class="st">Sin alertas: todo dentro de lo normal.</div>')
