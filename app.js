@@ -336,7 +336,7 @@ $('hdr').classList.remove('hide');
 document.querySelector('nav').classList.toggle('hide',!adm||perfil.bloq);$('nPlat').classList.toggle('hide',!perfil.dueno);$('nCuenta').classList.toggle('hide',!!perfil.dueno);
 $('quien').textContent=((perfil.email||'Usuario').split('@')[0]||'Usuario')+' · '+(adm?'Patrón':'Maquinista');
 if(perfil.bloq){show('cuenta');renderEstado();return}
-show('cargar');render();renderEstado();pintarEq();
+show(adm?'resumen':'cargar');render();renderEstado();pintarEq();
 }
 function renderEstado(){
 const n=regs.filter(r=>!r.ok).length;
