@@ -52,8 +52,8 @@ jobs:
             throw new Error('Falta la acción para iniciar una nueva carga después de guardar.');
           }
           if (!app.includes('let guardandoCarga=false;') || !app.includes('if(guardandoCarga)return') ||
-              !app.includes('Carga guardada y sincronizada correctamente.') ||
-              !app.includes('Queda pendiente de sincronización')) {
+              !app.includes('Ya está sincronizada.') ||
+              !app.includes('Está pendiente de sincronización')) {
             throw new Error('Falta la protección contra doble toque o el estado del guardado.');
           }
           const admin = fs.readFileSync('admin.js', 'utf8');
