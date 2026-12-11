@@ -45,6 +45,17 @@ return `<div style="${i?'border-top:1px solid var(--bd)':''}"><div class="cli"><
 }
 function renderPlat(){
 resumenPrecio();
+const hoyStats=new Date();hoyStats.setHours(0,0,0,0);
+const activosStats=CL.filter(c=>!!c.activo).length;
+const venceStats=CL.filter(c=>{if(!c.vence)return false;const d=Math.round((new Date(c.vence+'T00:00:00')-hoyStats)/864e5);return d>=0&&d<=7}).length;
+const stats=[
+ ['Clientes registrados',String(CL.length),'Cuentas de campo'],
+ ['Clientes activos',String(activosStats),'Con acceso habilitado'],
+ ['Códigos disponibles',String(CD.length),'Activaciones sin usar'],
+ ['Próximos vencimientos',String(venceStats),'Dentro de los próximos 7 días'],
+ ['Precio mensual estimado',COT?peso(montoDe(30)):'Pendiente','Según USD '+AJ.precio+' y cotización']
+];
+$('platformStats').innerHTML=stats.map(s=>'<div class="platform-stat"><span class="platform-stat-label">'+s[0]+'</span><strong class="platform-stat-value">'+s[1]+'</strong><span class="platform-stat-note">'+s[2]+'</span></div>').join('');
 $('pCodigos').innerHTML=CD.map(c=>`<div class="row"><div><b style="font-size:18px">${esc(c.codigo)}</b><br><small>${esc(c.max_devices)} usuarios · ${c.dias?esc(c.dias)+' días':'sin vencimiento'}</small></div><button class="chip" data-k="${esc(c.codigo)}">Copiar</button></div>`).join('')||'<div class="st">No hay códigos sin usar.</div>';
 const hoy=new Date();hoy.setHours(0,0,0,0);
 const falta=c=>Math.round((new Date(c.vence+'T00:00:00')-hoy)/864e5);
