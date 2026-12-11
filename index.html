@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Gasoil Campo</title>
-<script>window.onerror=function(m,u,l){var p=document.createElement('pre');p.style.cssText='color:#b00;white-space:pre-wrap;font-size:12px;padding:8px';p.textContent='⚠ '+String(m)+' (línea '+String(l)+')';if(document.body)document.body.appendChild(p);else document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(p)},{once:true})}</script>
+<script>window.onerror=function(m,u,l,col,e){var p=document.createElement('pre');p.style.cssText='color:#b00;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:8px';p.textContent='⚠ '+String(m)+' | '+String(u||'origen no informado')+' (línea '+String(l)+', columna '+String(col||0)+')'+(e&&e.stack?'\n'+String(e.stack).slice(0,900):'');if(document.body)document.body.appendChild(p);else document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(p)},{once:true})}</script>
 <style>
 :root{--bg:#f5f6f4;--card:#fff;--tx:#1b1f1a;--mu:#6b7569;--bd:#e1e4de;--g:#1e9e4a;--gd:#17803b;--red:#c62828}
 @media(prefers-color-scheme:dark){:root{--bg:#121512;--card:#1b201a;--tx:#eef2ec;--mu:#9aa596;--bd:#2c342a;--red:#ef6a6a}}
@@ -645,8 +645,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button data-v="cuenta" id="nCuenta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Cuenta</button>
 <button data-v="datos"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Datos</button>
 </nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onerror="void 0"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" onerror="void 0"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onerror="void 0"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" onerror="void 0"></script>
 <script src="app.js"></script>
 <script src="admin.js"></script>
 <script src="plat.js"></script>
