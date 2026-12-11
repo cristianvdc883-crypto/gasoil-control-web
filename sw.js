@@ -1,5 +1,5 @@
 // Subí el número de versión cada vez que cambies index.html
-const V = 'gasoil-shell-v28';
+const V = 'gasoil-shell-v29';
 const OCR = 'gasoil-ocr'; // motor OCR y librerías; no se borra al actualizar
 const SHELL = ['./', 'index.html', 'app.js', 'admin.js', 'plat.js', 'cuenta.js', 'instalar.js', 'pago.js', 'alertas.js', 'resumen.js', 'panel-design.js', 'reporte.js', 'xlsx.js', 'manifest.json', 'términos.html', 'privacidad.html', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 const CDN = ['cdn.jsdelivr.net', 'tessdata.projectnaptha.com']; // único externo que se guarda
