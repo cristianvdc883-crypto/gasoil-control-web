@@ -47,6 +47,7 @@ if(v==='cuenta'){mostrarCuentaPane('suscripcion');pintarCuenta()}
 if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){mostrarDatosPane('gestion');renderInfo();sync().then(renderInfo)}
 }
 function openForm(){
+$('saveFeedback').classList.add('hide');
 $('form').classList.remove('hide');
 ['litros','equipo','horo','lote','equipoSel'].forEach(i=>$(i).value='');pintarEq();
 $('chips').innerHTML='';st('');$('fecha').value=nowLocal();
@@ -111,7 +112,9 @@ st('Revisá: tocá otro número si el de '+(h?'horómetro':'litros')+' es otro.'
 $('chips').onclick=e=>{if(e.target.dataset.v)$(chipT).value=e.target.dataset.v};
 $('leerH').onclick=()=>{destino='horo';$('file').click()};
 $('cancel').onclick=()=>openForm();
-$('guardar').onclick=()=>{
+let guardandoCarga=false;
+$('guardar').onclick=async()=>{
+if(guardandoCarga)return;
 const l=Number($('litros').value),eq=eqLista.length?$('equipoSel').value:$('equipo').value.trim();
 const hv=$('horo').value.trim(),h=hv===''?0:Number(hv),f=$('fecha').value||nowLocal();
 if(!Number.isFinite(l)||l<=0)return alert('Ingresá una cantidad de litros válida y mayor que cero.');
@@ -119,9 +122,34 @@ if(!eq)return alert('Falta el equipo.');
 if(sitios.length&&!$('sitioSel').value)return alert('Elegí el campo.');
 if(hv!==''&&(!Number.isFinite(h)||h<0))return alert('El horómetro debe ser un número válido igual o mayor que cero.');
 if(!Number.isFinite(new Date(f).getTime()))return alert('Revisá la fecha y hora de la carga.');
-regs.push({id:Date.now(),sid:crypto.randomUUID(),ok:0,sitio_id:$('sitioSel').value||null,eq,l,h,lote:$('lote').value.trim(),f,img:thumb,lat:pos&&pos.lat,lng:pos&&pos.lng});
-if(!persist()){regs.pop();return}
-$('form').classList.add('hide');render();sync();
+guardandoCarga=true;
+const btn=$('guardar'),feedback=$('saveFeedback');
+btn.disabled=true;btn.textContent='GUARDANDO…';
+const carga={id:Date.now(),sid:crypto.randomUUID(),ok:0,sitio_id:$('sitioSel').value||null,eq,l,h,lote:$('lote').value.trim(),f,img:thumb,lat:pos&&pos.lat,lng:pos&&pos.lng};
+regs.push(carga);
+if(!persist()){
+regs.pop();guardandoCarga=false;btn.disabled=false;btn.textContent='✔ GUARDAR CARGA';return;
+}
+$('form').classList.add('hide');
+feedback.className='load-save-feedback pending';
+feedback.textContent='Carga guardada en este celular. Sincronizando…';
+render();
+try{
+if(navigator.onLine&&sb&&perfil)await sync();
+const confirmada=regs.find(r=>r.sid===carga.sid);
+if(confirmada&&confirmada.ok){
+feedback.className='load-save-feedback success';
+feedback.textContent='✓ Carga guardada y sincronizada correctamente.';
+}else{
+feedback.className='load-save-feedback pending';
+feedback.textContent='Carga guardada en este celular. Queda pendiente de sincronización; no la vuelvas a cargar.';
+}
+}catch(e){
+feedback.className='load-save-feedback pending';
+feedback.textContent='Carga guardada en este celular. La sincronización se reintentará cuando haya conexión.';
+}finally{
+guardandoCarga=false;btn.disabled=false;btn.textContent='✔ GUARDAR CARGA';
+}
 };
 let mias=[];try{const a=JSON.parse(localStorage.getItem('mias')||'[]');if(Array.isArray(a))mias=a.filter(r=>r&&typeof r==='object'&&!Array.isArray(r))}catch(e){}
 function historial(){
