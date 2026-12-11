@@ -306,7 +306,7 @@ $('aReg').onclick=async()=>{
 if(!sb)return aMsg('No cargó el servidor. Abrí la app con señal.');
 if(!$('aAcepto').checked)return aMsg('Para crear la cuenta tenés que aceptar los términos y la política de privacidad.');
 const code=$('aCode').value.trim();aMsg('Creando cuenta…');
-const {data,error}=await sb.auth.signUp({email:$('aMail').value.trim(),password:$('aPass').value,options:{data:{invite_code:code,campo_nombre:$('aCampo').value.trim(),activation_code:$('aAct').value.trim()}}});
+const {data,error}=await sb.auth.signUp({email:$('aMail').value.trim(),password:$('aPass').value,options:{emailRedirectTo:location.origin+location.pathname,data:{invite_code:code,campo_nombre:$('aCampo').value.trim(),activation_code:$('aAct').value.trim()}}});
 if(error)return aMsg('No se pudo crear la cuenta. '+(code?'Revisá el código o si el campo ya llegó a su límite de dispositivos. ':'Para crear una cuenta de patrón necesitás un código de activación sin usar. ')+error.message);
 if(!data.session)return aMsg('Revisá tu email para confirmar la cuenta y después ingresá.');
 try{await iniciar(data.user)}catch(e){aMsg('Cuenta creada, pero no se pudo cargar el perfil: '+(e.message||e))}
