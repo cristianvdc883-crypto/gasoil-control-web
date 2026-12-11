@@ -3,6 +3,8 @@ const FN='smart-processor';
 const volverURL=()=>location.origin+location.pathname;
 
 async function pagar(tipo,btn){
+  alert('Los pagos con Mercado Pago están deshabilitados en esta versión de pruebas. No se realizará ningún cobro.');
+  return;
   if(!navigator.onLine)return alert('Necesitás conexión a internet para pagar.');
   const txt=btn.textContent;btn.disabled=true;btn.textContent='Preparando el pago…';
   try{
