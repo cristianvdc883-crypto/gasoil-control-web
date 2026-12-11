@@ -11,6 +11,8 @@ function persist(){try{localStorage.setItem(K,JSON.stringify(regs));return true}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const st=t=>$('st').textContent=t;
 function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+// El formulario está visible desde el inicio: completar fecha y hora también en la primera apertura.
+if($('fecha')&&!$('fecha').value)$('fecha').value=nowLocal();
 const fmtF=f=>{const d=new Date(f);return Number.isFinite(d.getTime())?d.toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'Fecha no disponible'};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.querySelectorAll('[data-dpane]').forEach(b=>b.onclick=()=>mostrarDatosPane(b.dataset.dpane));
