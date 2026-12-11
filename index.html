@@ -463,6 +463,40 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #listaSitios .row>div[style*="display:flex"]{min-width:0;flex-wrap:wrap;align-items:center;gap:8px}
 #listaSitios .row>div[style*="display:flex"]>b{min-width:0;overflow-wrap:anywhere}
 #listaSitios .row .chip{max-width:100%;white-space:normal;line-height:1.25}
+ 
+/* Panel visual: composición de referencia Gasoil Campo */
+.dashboard-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:158px;margin:0 0 15px;padding:22px 22px 18px;overflow:hidden;border-radius:20px;background:linear-gradient(115deg,#073e23 0%,#116334 48%,#2d7b43 100%);color:#fff;isolation:isolate}
+.dashboard-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(4,39,21,.16),transparent 78%),radial-gradient(ellipse at 82% 100%,rgba(184,213,126,.3),transparent 45%)}
+.dashboard-hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:37px;background:linear-gradient(180deg,transparent,#123e25 85%);opacity:.7}
+.dashboard-hero-copy{display:flex;flex-direction:column;max-width:66%;gap:6px}
+.dashboard-hero-tag{font-size:10px;letter-spacing:1.3px;font-weight:850;color:#c3e5c8}
+.dashboard-hero-copy strong{font-size:clamp(22px,5vw,30px);line-height:1.05;letter-spacing:-.8px}
+.dashboard-hero-copy small{font-size:12px;line-height:1.4;color:#e0eee2;max-width:260px}
+.dashboard-hero-art{position:absolute;right:5px;bottom:8px;width:42%;height:94%;display:flex;align-items:flex-end;justify-content:center}
+.dashboard-hero-art span{font-size:clamp(76px,20vw,132px);line-height:1;filter:drop-shadow(0 8px 5px rgba(0,0,0,.25));transform:translateY(4px)}
+.dashboard-hero-art i{position:absolute;left:0;right:0;bottom:3px;height:18px;border-radius:50%;background:rgba(5,35,17,.35);filter:blur(7px)}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 15px}
+.dashboard-kpi{min-width:0;padding:14px 14px 13px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 3px 12px rgba(20,45,25,.04)}
+.dashboard-kpi-top{display:flex;align-items:center;gap:7px;color:var(--mu);font-size:11px;font-weight:750;line-height:1.3}
+.dashboard-kpi-icon{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:8px;background:var(--accent);color:var(--gd);font-size:15px}
+.dashboard-kpi strong{display:block;margin-top:8px;color:var(--tx);font-size:clamp(21px,5vw,27px);font-weight:850;letter-spacing:-.8px;line-height:1.1;overflow-wrap:anywhere}
+.dashboard-kpi small{display:block;margin-top:4px;color:var(--mu);font-size:10px;line-height:1.35}
+.dashboard-chart-panel{margin:0 0 15px;padding:17px 16px 14px;background:var(--card);border:1px solid var(--bd);border-radius:17px;box-shadow:0 3px 12px rgba(20,45,25,.04)}
+.dashboard-chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.dashboard-chart-head h3{margin:4px 0 0;color:var(--tx);font-size:16px;text-transform:none;letter-spacing:-.2px}
+.dashboard-chart-unit{color:var(--mu);font-size:10px}
+.dashboard-week-chart{height:138px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;align-items:end;padding-top:13px}
+.dashboard-day{height:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.dashboard-day-value{font-size:9px;color:var(--mu);font-weight:700;white-space:nowrap}
+.dashboard-day-track{height:86px;width:min(100%,28px);display:flex;align-items:flex-end;justify-content:center;border-radius:7px 7px 3px 3px;background:var(--bg);overflow:hidden}
+.dashboard-day-bar{width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#42a85f,#176c37)}
+.dashboard-day-label{font-size:10px;color:var(--mu);font-weight:650}
+.dashboard-alerts-slot #alertasBox{margin:0 0 15px;padding:15px 16px;background:var(--card);border:1px solid var(--bd);border-radius:17px}
+.dashboard-alerts-slot #alertasBox h3{margin:0 0 7px;color:var(--gd)}
+.dashboard-alerts-slot #alertasBox .row{font-size:12px}
+.dashboard-overview{margin-top:0}
+.dashboard-period .dashboard-total{color:var(--gd)}
+@media(max-width:420px){.dashboard-hero{min-height:145px;padding:18px 16px}.dashboard-hero-art{right:-5px;width:43%}.dashboard-kpis{gap:8px}.dashboard-kpi{padding:12px 11px}.dashboard-kpi strong{font-size:22px}.dashboard-week-chart{gap:5px}}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est" role="status" aria-live="polite" aria-atomic="true"></span><button id="salir">Salir</button></div>
@@ -546,6 +580,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <h2>Panel de control</h2>
   <p>Un resumen claro del movimiento de gasoil de tu campo.</p>
 </div>
+<div class="dashboard-hero">
+ <div class="dashboard-hero-copy"><span class="dashboard-hero-tag">GESTIÓN AGROPECUARIA</span><strong>Tu campo,<br>siempre bajo control.</strong><small>Combustible, maquinaria y costos en un solo lugar.</small></div>
+ <div class="dashboard-hero-art" aria-hidden="true"><span>🚜</span><i></i></div>
+</div>
+<div id="dashboardKpis" class="dashboard-kpis" aria-label="Indicadores del campo"></div>
+<div class="dashboard-chart-panel"><div class="dashboard-chart-head"><div><span class="dashboard-panel-label">CONSUMO RECIENTE</span><h3>Consumo semanal</h3></div><span class="dashboard-chart-unit">Litros por día</span></div><div id="dashboardWeekChart" class="dashboard-week-chart"></div></div>
+<div id="dashboardAlerts" class="dashboard-alerts-slot"></div>
 <div class="dashboard-overview">
   <div class="dashboard-panel dashboard-period">
     <div class="dashboard-panel-label">ACTIVIDAD DEL PERÍODO</div>
@@ -662,5 +703,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="pago.js"></script>
 <script src="alertas.js"></script>
 <script src="resumen.js"></script>
+<script src="panel-design.js"></script>
 <script src="reporte.js"></script>
 <script>arrancar();</script></body></html>
