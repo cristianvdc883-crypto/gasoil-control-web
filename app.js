@@ -110,7 +110,7 @@ st('Revisá: tocá otro número si el de '+(h?'horómetro':'litros')+' es otro.'
 }
 $('chips').onclick=e=>{if(e.target.dataset.v)$(chipT).value=e.target.dataset.v};
 $('leerH').onclick=()=>{destino='horo';$('file').click()};
-$('cancel').onclick=()=>$('form').classList.add('hide');
+$('cancel').onclick=()=>openForm();
 $('guardar').onclick=()=>{
 const l=Number($('litros').value),eq=eqLista.length?$('equipoSel').value:$('equipo').value.trim();
 const hv=$('horo').value.trim(),h=hv===''?0:Number(hv),f=$('fecha').value||nowLocal();
