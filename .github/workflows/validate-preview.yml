@@ -20,7 +20,7 @@ jobs:
           done
       - name: Validate manifest JSON
         run: python -m json.tool manifest.json >/dev/null
-      - name: Verify local script and icon references
+      - name: Verify local script, module order and cistern UI
         run: |
           test -f icon.svg
           grep -q 'icon.svg' manifest.json
@@ -28,4 +28,23 @@ jobs:
           for file in app.js admin.js plat.js cuenta.js instalar.js pago.js alertas.js resumen.js panel-design.js reporte.js xlsx.js; do
             test -f "$file"
           done
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map(x => x[1]);
+          const order = ['admin.js', 'alertas.js', 'resumen.js', 'panel-design.js', 'reporte.js'];
+          const positions = order.map(x => scripts.indexOf(x));
+          if (positions.some(x => x < 0) || positions.some((x, i) => i && x <= positions[i - 1])) {
+            throw new Error('Los módulos de administración y reportes no están en el orden requerido.');
+          }
+          for (const id of ['dashboardKpis', 'dashboardWeekChart', 'dashboardAlerts', 'stockBox', 'listaSitios']) {
+            if (!html.includes('id="' + id + '"')) throw new Error('Falta el contenedor visual: ' + id);
+          }
+          const admin = fs.readFileSync('admin.js', 'utf8');
+          if (!/function\\s+renderRes\\s*\\(/.test(admin)) throw new Error('No se encontró renderRes en admin.js.');
+          if (!/const\\s+cisternaSvg\\s*=/.test(admin) || !admin.includes('tank-stock-visual')) {
+            throw new Error('No se encontró el componente visual de cisterna.');
+          }
+          console.log('Orden de módulos, indicadores y componente de cisterna verificados.');
+          NODE
           echo "Local app assets found."
