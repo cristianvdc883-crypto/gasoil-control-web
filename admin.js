@@ -110,7 +110,7 @@ const ms=[...new Set([nowLocal().slice(0,7),...panel().map(r=>r.f.slice(0,7))])]
 $('mes').innerHTML=ms.map(m=>`<option ${m===mes?'selected':''}>${m}</option>`).join('');
 $('fBox').classList.toggle('hide',!sitios.length);
 $('fSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${esc(s.id)}" ${s.id===fSit?'selected':''}>${esc(s.nombre)}</option>`).join('');
-$('stockBox').innerHTML=sitios.length?'<h3 style="margin-top:0">Stock de combustible</h3><div class="tank-stock-list">'+sitios.map(s=>tarjetaCisterna(s,stock[s.id])).join('')+'</div>':'';';
+$('stockBox').innerHTML=sitios.length?'<h3 style="margin-top:0">Stock de combustible</h3><div class="tank-stock-list">'+sitios.map(s=>tarjetaCisterna(s,stock[s.id])).join('')+'</div>':'';
 const l=panel().filter(r=>r.f.startsWith(mes)&&(!fSit||r.sitio===fSit));
 $('resTot').textContent=`${l.length} cargas · ${sum(l).toFixed(1)} L en el mes`;
 $('porQ').innerHTML=porQuien(l);$('porLote').innerHTML=grupo(l,'lote','(sin lote)');pintarCargas(l);
