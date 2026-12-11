@@ -24,7 +24,7 @@ jobs:
         run: |
           test -f icon.svg
           grep -q 'icon.svg' manifest.json
-          grep -q 'gasoil-shell-v35' sw.js
+          grep -q 'gasoil-shell-v36' sw.js
           for file in app.js admin.js plat.js cuenta.js instalar.js pago.js alertas.js resumen.js panel-design.js reporte.js xlsx.js; do
             test -f "$file"
           done
