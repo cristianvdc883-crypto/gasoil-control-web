@@ -7,6 +7,21 @@ const nSit=id=>(sitios.find(x=>x.id===id)||{}).nombre||'';
 const sinRed=()=>!navigator.onLine&&(alert('Necesitás señal para esto.'),true);
 const litros=v=>v==null?'—':Math.round(v).toLocaleString('es-AR')+' L';
 
+const cisternaSvg="<svg viewBox=\"0 0 320 170\" role=\"img\" aria-label=\"Cisterna horizontal nueva de acero inoxidable\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs>\n <linearGradient id=\"tankShell\" x1=\"0\" y1=\"0\" x2=\"0.15\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".22\" stop-color=\"#e8eef0\"/><stop offset=\".52\" stop-color=\"#c7d0d3\"/><stop offset=\".76\" stop-color=\"#f7fafb\"/><stop offset=\"1\" stop-color=\"#aebbc0\"/></linearGradient>\n <linearGradient id=\"tankEnd\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\".15\"><stop offset=\"0\" stop-color=\"#aeb9bd\"/><stop offset=\".4\" stop-color=\"#f9fbfc\"/><stop offset=\"1\" stop-color=\"#c2cdd1\"/></linearGradient>\n <linearGradient id=\"tankTop\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f9fcfd\"/><stop offset=\"1\" stop-color=\"#b9c5c9\"/></linearGradient>\n <linearGradient id=\"tankGreen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#08763b\"/><stop offset=\".5\" stop-color=\"#21a45a\"/><stop offset=\"1\" stop-color=\"#086c37\"/></linearGradient>\n <filter id=\"tankShadow\" x=\"-20%\" y=\"-30%\" width=\"140%\" height=\"180%\"><feGaussianBlur stdDeviation=\"5\"/></filter>\n</defs>\n<ellipse cx=\"160\" cy=\"147\" rx=\"119\" ry=\"9\" fill=\"#52665b\" opacity=\".22\" filter=\"url(#tankShadow)\"/>\n<path d=\"M85 113v24h15v-24M220 113v24h15v-24\" fill=\"none\" stroke=\"#7e8b90\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n<path d=\"M76 136h34M211 136h34\" stroke=\"#68777c\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n<rect x=\"62\" y=\"39\" width=\"196\" height=\"82\" rx=\"39\" fill=\"url(#tankShell)\" stroke=\"#9eabb0\" stroke-width=\"2\"/>\n<ellipse cx=\"75\" cy=\"80\" rx=\"18\" ry=\"40\" fill=\"url(#tankEnd)\" stroke=\"#9eabb0\" stroke-width=\"2\"/>\n<path d=\"M93 48h124c17 0 30 14 30 32v1H92c-8 0-14-7-14-15v-3c0-8 7-15 15-15z\" fill=\"url(#tankTop)\" opacity=\".8\"/>\n<path d=\"M64 84h191v13H64z\" fill=\"url(#tankGreen)\"/>\n<path d=\"M82 48c35-11 101-12 142-3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" opacity=\".72\" stroke-linecap=\"round\"/>\n<path d=\"M91 113h132\" stroke=\"#8d9a9f\" stroke-width=\"2\" opacity=\".55\"/>\n<rect x=\"145\" y=\"25\" width=\"31\" height=\"16\" rx=\"4\" fill=\"#dce4e7\" stroke=\"#89979c\" stroke-width=\"2\"/>\n<rect x=\"151\" y=\"17\" width=\"19\" height=\"10\" rx=\"3\" fill=\"#f7fafb\" stroke=\"#89979c\" stroke-width=\"2\"/>\n<path d=\"M160 16v-5\" stroke=\"#89979c\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M232 57h13v14h-13\" fill=\"#d7e0e3\" stroke=\"#98a6aa\" stroke-width=\"2\"/>\n<circle cx=\"246\" cy=\"64\" r=\"3\" fill=\"#718087\"/>\n</svg>";
+function tarjetaCisterna(s,v,acciones=false){
+ const valor=litros(v);
+ return `<div class="tank-stock-card">
+  <div class="tank-stock-visual">${cisternaSvg}</div>
+  <div class="tank-stock-info">
+   <strong>${esc(s.nombre)}</strong>
+   <span class="tank-stock-litres">${valor}</span>
+   <span class="tank-stock-caption">Combustible disponible</span>
+   ${acciones?`<div class="tank-stock-actions"><button class="chip" data-a="mas" data-s="${esc(s.id)}">＋ Cargar</button><button class="chip" data-a="fijar" data-s="${esc(s.id)}">Fijar stock</button><button class="x" data-a="del" data-s="${esc(s.id)}" aria-label="Eliminar campo ${esc(s.nombre)}">🗑</button></div>`:''}
+  </div>
+ </div>`;
+}
+
+
 function pintarEq(){
 const ss=$('sitioSel'),cur=ss.value||localStorage.getItem('sitio')||'';
 $('sitioBox').classList.toggle('hide',!sitios.length);
@@ -22,7 +37,7 @@ $('listaEq').innerHTML=listaEq.map(e=>`<div class="row"><div><b>${esc(e.n)}</b><
 pintarSitios();
 }
 function pintarSitios(){
-$('listaSitios').innerHTML=sitios.map(s=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>${esc(s.nombre)}</b><b>${litros(stock[s.id])}</b></div><div style="display:flex;gap:8px;margin-top:6px"><button class="chip" data-a="mas" data-s="${esc(s.id)}">＋ Cargar cisterna</button><button class="chip" data-a="fijar" data-s="${esc(s.id)}">Fijar stock</button><button class="x" data-a="del" data-s="${esc(s.id)}" aria-label="Eliminar campo ${esc(s.nombre)}">🗑</button></div></div>`).join('')||'<div class="st">Todavía no hay campos.</div>';
+$('listaSitios').innerHTML=sitios.length?'<div class="tank-stock-list">'+sitios.map(s=>tarjetaCisterna(s,stock[s.id],true)).join('')+'</div>':'<div class="st">Todavía no hay campos.</div>';
 const v=$('eqSitio').value;
 $('eqSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('');
 $('eqSitio').value=v;
@@ -95,7 +110,7 @@ const ms=[...new Set([nowLocal().slice(0,7),...panel().map(r=>r.f.slice(0,7))])]
 $('mes').innerHTML=ms.map(m=>`<option ${m===mes?'selected':''}>${m}</option>`).join('');
 $('fBox').classList.toggle('hide',!sitios.length);
 $('fSitio').innerHTML='<option value="">Todos los campos</option>'+sitios.map(s=>`<option value="${esc(s.id)}" ${s.id===fSit?'selected':''}>${esc(s.nombre)}</option>`).join('');
-$('stockBox').innerHTML=sitios.length?'<h3 style="margin-top:0">Cisternas (litros que quedan)</h3>'+sitios.map(s=>{const v=stock[s.id];return `<div class="row"><b>${esc(s.nombre)}</b><b style="font-size:20px;${v<=0?'color:#c62828':''}">${litros(v)}</b></div>`}).join(''):'';
+$('stockBox').innerHTML=sitios.length?'<h3 style="margin-top:0">Stock de combustible</h3><div class="tank-stock-list">'+sitios.map(s=>tarjetaCisterna(s,stock[s.id])).join('')+'</div>':'';';
 const l=panel().filter(r=>r.f.startsWith(mes)&&(!fSit||r.sitio===fSit));
 $('resTot').textContent=`${l.length} cargas · ${sum(l).toFixed(1)} L en el mes`;
 $('porQ').innerHTML=porQuien(l);$('porLote').innerHTML=grupo(l,'lote','(sin lote)');pintarCargas(l);
