@@ -47,7 +47,7 @@ if(v==='cuenta'){mostrarCuentaPane('suscripcion');pintarCuenta()}
 if(v==='resumen'){renderRes();sync().then(renderRes)} if(v==='informes'){renderRes();sync().then(renderRes)} if(v==='datos'){mostrarDatosPane('gestion');renderInfo();sync().then(renderInfo)}
 }
 function openForm(){
-$('saveFeedback').classList.add('hide');
+$('saveFeedback').classList.add('hide');$('otraCarga').classList.add('hide');
 $('form').classList.remove('hide');
 ['litros','equipo','horo','lote','equipoSel'].forEach(i=>$(i).value='');pintarEq();
 $('chips').innerHTML='';st('');$('fecha').value=nowLocal();
@@ -112,6 +112,7 @@ st('Revisá: tocá otro número si el de '+(h?'horómetro':'litros')+' es otro.'
 $('chips').onclick=e=>{if(e.target.dataset.v)$(chipT).value=e.target.dataset.v};
 $('leerH').onclick=()=>{destino='horo';$('file').click()};
 $('cancel').onclick=()=>openForm();
+$('otraCarga').onclick=()=>{openForm();$('form').scrollIntoView({behavior:'smooth',block:'start'})};
 let guardandoCarga=false;
 $('guardar').onclick=async()=>{
 if(guardandoCarga)return;
@@ -148,7 +149,7 @@ feedback.textContent='Carga guardada en este celular. Queda pendiente de sincron
 feedback.className='load-save-feedback pending';
 feedback.textContent='Carga guardada en este celular. La sincronización se reintentará cuando haya conexión.';
 }finally{
-guardandoCarga=false;btn.disabled=false;btn.textContent='✔ GUARDAR CARGA';
+guardandoCarga=false;btn.disabled=false;btn.textContent='✔ GUARDAR CARGA';$('otraCarga').classList.remove('hide');
 }
 };
 let mias=[];try{const a=JSON.parse(localStorage.getItem('mias')||'[]');if(Array.isArray(a))mias=a.filter(r=>r&&typeof r==='object'&&!Array.isArray(r))}catch(e){}
