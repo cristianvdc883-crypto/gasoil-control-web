@@ -24,7 +24,7 @@ jobs:
         run: |
           test -f icon.svg
           grep -q 'icon.svg' manifest.json
-          grep -q 'gasoil-shell-v34' sw.js
+          grep -q 'gasoil-shell-v35' sw.js
           for file in app.js admin.js plat.js cuenta.js instalar.js pago.js alertas.js resumen.js panel-design.js reporte.js xlsx.js; do
             test -f "$file"
           done
@@ -39,6 +39,10 @@ jobs:
           }
           for (const id of ['dashboardKpis', 'dashboardWeekChart', 'dashboardAlerts', 'stockBox', 'listaSitios']) {
             if (!html.includes('id="' + id + '"')) throw new Error('Falta el contenedor visual: ' + id);
+          }
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          if (!sw.includes('terminos.html') || sw.includes('icon-192.png') || sw.includes('icon-512.png')) {
+            throw new Error('La precarga offline contiene rutas faltantes o no incluye términos.');
           }
           const admin = fs.readFileSync('admin.js', 'utf8');
           if (!admin.includes('function renderRes(){')) throw new Error('No se encontró renderRes en admin.js.');
