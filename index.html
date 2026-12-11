@@ -533,6 +533,7 @@ h1:before{background:#55c477;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
 .load-save-feedback{margin:12px 0;padding:16px 18px;border:1px solid var(--bd);border-radius:14px;background:var(--card);font-weight:700;line-height:1.5}
 .load-save-feedback.success{color:#176b38;background:#e8f4eb;border-color:#b9d9c2}
 .load-save-feedback.pending{color:#79551a;background:#fff7df;border-color:#ead79a}
+#otraCarga{width:100%;min-height:52px;margin:0 0 14px;font-weight:700}
 #guardar:disabled{opacity:.72;cursor:wait}
 </style></head><body>
 <h1>Gasoil Campo</h1>
@@ -581,6 +582,7 @@ h1:before{background:#55c477;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
 </div>
 <div id="loadRegisterPane" aria-labelledby="loadTabRegistro">
 <div id="saveFeedback" class="load-save-feedback hide" role="status" aria-live="polite" aria-atomic="true"></div>
+<button type="button" class="sec hide" id="otraCarga">＋ Registrar otra carga</button>
 <div class="card load-form" id="form">
  <div class="load-form-head"><div class="dashboard-kicker">DETALLE DE LA OPERACIÓN</div><h3>Datos de la carga</h3><p>Completá los datos y revisalos antes de guardar.</p></div>
  <div class="load-photo-action"><button class="sec" id="btnFoto" type="button">📷 Leer desde foto (comprobante / surtidor)</button><input type="file" id="file" accept="image/*" capture="environment" class="hide" aria-label="Foto del surtidor para leer litros u horómetro"><button class="chip" id="sinFoto" type="button">Nueva carga manual</button></div>
