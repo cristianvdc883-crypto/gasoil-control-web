@@ -41,8 +41,8 @@ jobs:
             if (!html.includes('id="' + id + '"')) throw new Error('Falta el contenedor visual: ' + id);
           }
           const admin = fs.readFileSync('admin.js', 'utf8');
-          if (!/function\\s+renderRes\\s*\\(/.test(admin)) throw new Error('No se encontró renderRes en admin.js.');
-          if (!/const\\s+cisternaSvg\\s*=/.test(admin) || !admin.includes('tank-stock-visual')) {
+          if (!admin.includes('function renderRes(){')) throw new Error('No se encontró renderRes en admin.js.');
+          if (!admin.includes('const cisternaSvg=') || !admin.includes('tank-stock-visual')) {
             throw new Error('No se encontró el componente visual de cisterna.');
           }
           console.log('Orden de módulos, indicadores y componente de cisterna verificados.');
