@@ -24,7 +24,7 @@ jobs:
         run: |
           test -f icon.svg
           grep -q 'icon.svg' manifest.json
-          grep -q 'gasoil-shell-v36' sw.js
+          grep -q 'gasoil-shell-v37' sw.js
           for file in app.js admin.js plat.js cuenta.js instalar.js pago.js alertas.js resumen.js panel-design.js reporte.js xlsx.js; do
             test -f "$file"
           done
@@ -47,6 +47,9 @@ jobs:
           const app = fs.readFileSync('app.js', 'utf8');
           if (!html.includes('id="saveFeedback"') || !html.includes('.load-save-feedback')) {
             throw new Error('Falta la confirmación visible del guardado de cargas.');
+          }
+          if (!html.includes('id="otraCarga"') || !app.includes("$('otraCarga').onclick")) {
+            throw new Error('Falta la acción para iniciar una nueva carga después de guardar.');
           }
           if (!app.includes('let guardandoCarga=false;') || !app.includes('if(guardandoCarga)return') ||
               !app.includes('Carga guardada y sincronizada correctamente.') ||
