@@ -131,26 +131,31 @@ btn.disabled=true;btn.textContent='GUARDANDO…';
 const carga={id:Date.now(),sid:crypto.randomUUID(),ok:0,sitio_id:$('sitioSel').value||null,eq,l,h,lote:$('lote').value.trim(),f,img:thumb,lat:pos&&pos.lat,lng:pos&&pos.lng};
 regs.push(carga);
 if(!persist()){
-regs.pop();guardandoCarga=false;btn.disabled=false;btn.textContent='✔ GUARDAR CARGA';return;
+regs.pop();guardandoCarga=false;btn.disabled=false;btn.textContent='✔ GUARDAR CARGA';
+feedback.className='load-save-feedback error';
+feedback.textContent='No se pudo guardar la carga en este dispositivo. Revisá el espacio disponible e intentá nuevamente.';
+feedback.scrollIntoView({behavior:'smooth',block:'center'});return;
 }
 $('form').classList.add('hide');
 feedback.className='load-save-feedback pending';
-feedback.textContent='Carga guardada en este celular. Sincronizando…';
+feedback.textContent='Registro guardado en este celular. Verificando sincronización…';
+feedback.scrollIntoView({behavior:'smooth',block:'center'});
 render();
 try{
 if(navigator.onLine&&sb&&perfil)await sync();
 const confirmada=regs.find(r=>r.sid===carga.sid);
 if(confirmada&&confirmada.ok){
 feedback.className='load-save-feedback success';
-feedback.textContent='✓ Carga guardada y sincronizada correctamente.';
+feedback.textContent='✓ ¡Carga registrada correctamente! '+l+' L · '+eq+'. Ya está sincronizada.';
 }else{
 feedback.className='load-save-feedback pending';
-feedback.textContent='Carga guardada en este celular. Queda pendiente de sincronización; no la vuelvas a cargar.';
+feedback.textContent='✓ Carga registrada en este celular: '+l+' L · '+eq+'. Está pendiente de sincronización; no la cargues nuevamente.';
 }
 }catch(e){
 feedback.className='load-save-feedback pending';
-feedback.textContent='Carga guardada en este celular. La sincronización se reintentará cuando haya conexión.';
+feedback.textContent='✓ Carga registrada en este celular: '+l+' L · '+eq+'. La sincronización se reintentará cuando vuelva la conexión.';
 }finally{
+feedback.scrollIntoView({behavior:'smooth',block:'center'});
 guardandoCarga=false;btn.disabled=false;btn.textContent='✔ GUARDAR CARGA';$('otraCarga').classList.remove('hide');
 }
 };
