@@ -2,7 +2,7 @@ name: Validate Gasoil Campo preview
 on:
   push:
     branches:
-      - pruebas/gasoil-campo-web
+      - preview-gasoil-campo
   workflow_dispatch:
 jobs:
   syntax-and-assets:
@@ -24,8 +24,8 @@ jobs:
         run: |
           test -f icon.svg
           grep -q 'icon.svg' manifest.json
-          grep -q 'gasoil-shell-v20' sw.js
-          for file in app.js admin.js plat.js cuenta.js instalar.js pago.js alertas.js resumen.js reporte.js; do
+          grep -q 'gasoil-shell-v34' sw.js
+          for file in app.js admin.js plat.js cuenta.js instalar.js pago.js alertas.js resumen.js panel-design.js reporte.js xlsx.js; do
             test -f "$file"
           done
           echo "Local app assets found."
