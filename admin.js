@@ -1,4 +1,4 @@
-let listaEq=[],sitios=[],stock={},eqLista=[],fSit='';
+let listaEq=[],sitios=[],stock={},eqLista=[],fSit='',editEqIndex=-1;
 try{const a=JSON.parse(localStorage.getItem('equipos')||'[]');if(Array.isArray(a))listaEq=a.map(x=>typeof x==='string'?{n:x,s:null}:x)}catch(e){}
 try{const a=JSON.parse(localStorage.getItem('sitios')||'[]');if(Array.isArray(a))sitios=a}catch(e){}
 try{const a=JSON.parse(localStorage.getItem('stock')||'{}');if(a&&typeof a==='object'&&!Array.isArray(a))stock=a}catch(e){}
@@ -33,7 +33,7 @@ const es=$('equipoSel'),ce=es.value,h=eqLista.length>0;
 es.innerHTML='<option value="">— Elegí el equipo —</option>'+eqLista.map(n=>`<option>${esc(n)}</option>`).join('');
 if(eqLista.includes(ce))es.value=ce;
 es.classList.toggle('hide',!h);$('equipo').classList.toggle('hide',h);
-$('listaEq').innerHTML=listaEq.map(e=>`<div class="row"><div><b>${esc(e.n)}</b><br><small>${e.s?esc(nSit(e.s)):'Todos los campos'}</small></div><button class="x" data-n="${esc(e.n)}" data-s="${esc(e.s||'')}" aria-label="Quitar equipo ${esc(e.n)}">🗑</button></div>`).join('')||'<div class="st">Sin equipos: se escriben a mano.</div>';
+$('listaEq').innerHTML=listaEq.map((e,i)=>`<div class="row"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b>${editEqIndex===i?`<label for="eqMoveSel${i}">Asignar a</label><select id="eqMoveSel${i}"><option value="">Todos los campos</option>${sitios.map(s=>`<option value="${esc(s.id)}" ${s.id===(e.s||'')?'selected':''}>${esc(s.nombre)}</option>`).join('')}</select><div style="display:flex;gap:8px;margin-top:8px"><button class="chip" data-eq-action="save" data-idx="${i}">Guardar</button><button class="chip" data-eq-action="cancel">Cancelar</button></div>`:`<br><small>${e.s?esc(nSit(e.s)):'Todos los campos'}</small>`}</div>${editEqIndex===i?'':`<div style="display:flex;gap:6px;flex:none"><button class="chip" data-eq-action="edit" data-idx="${i}">Cambiar campo</button><button class="chip" data-eq-action="delete" data-idx="${i}">Eliminar</button></div>`}</div>`).join('')||'<div class="st">Sin equipos: se escriben a mano.</div>';
 pintarSitios();
 }
 function pintarSitios(){
@@ -91,11 +91,28 @@ if(error)return alert('No se pudo agregar: '+(error.code==='23505'?'ya existe.':
 $('nuevoEq').value='';await bajarEquipos();
 };
 $('listaEq').onclick=async e=>{
-const n=e.target.dataset.n,s=e.target.dataset.s;
-if(!n||!confirm('¿Quitar "'+n+'" de la lista?')||sinRed())return;
-let q=sb.from('equipos').delete().eq('campo_id',perfil.campo_id).eq('nombre',n);
-q=s?q.eq('sitio_id',s):q.is('sitio_id',null);
-const {error}=await q;if(error)return alert('No se pudo quitar el equipo: '+error.message);await bajarEquipos();
+const b=e.target.closest('button[data-eq-action]');if(!b)return;
+const action=b.dataset.eqAction,index=Number(b.dataset.idx);
+if(action==='cancel'){editEqIndex=-1;pintarEq();return}
+if(!Number.isInteger(index)||!listaEq[index])return;
+const equipo=listaEq[index];
+if(action==='edit'){editEqIndex=index;pintarEq();return}
+if(sinRed())return;
+if(action==='save'){
+const destino=$('eqMoveSel'+index).value||null;
+if(destino===(equipo.s||null)){editEqIndex=-1;pintarEq();return}
+let q=sb.from('equipos').update({sitio_id:destino}).eq('campo_id',perfil.campo_id).eq('nombre',equipo.n);
+q=equipo.s?q.eq('sitio_id',equipo.s):q.is('sitio_id',null);
+const {error}=await q;
+if(error)return alert('No se pudo cambiar el campo del equipo: '+error.message);
+editEqIndex=-1;await bajarEquipos();return;
+}
+if(action==='delete'){
+if(!confirm('¿Eliminar el equipo "'+equipo.n+'" de la lista?'))return;
+let q=sb.from('equipos').delete().eq('campo_id',perfil.campo_id).eq('nombre',equipo.n);
+q=equipo.s?q.eq('sitio_id',equipo.s):q.is('sitio_id',null);
+const {error}=await q;if(error)return alert('No se pudo eliminar el equipo: '+error.message);editEqIndex=-1;await bajarEquipos();
+}
 };
 
 function porQuien(l){
