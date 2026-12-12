@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f5f1">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gasoil">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Gasoil Campo</title>
+<script>window.onerror=function(m,u,l,col,e){var p=document.createElement('pre');p.style.cssText='color:#b00;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:8px';p.textContent='⚠ '+String(m)+' | '+String(u||'origen no informado')+' (línea '+String(l)+', columna '+String(col||0)+')'+(e&&e.stack?'\n'+String(e.stack).slice(0,900):'');if(document.body)document.body.appendChild(p);else document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(p)},{once:true})}</script>
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--tx:#1b1f1a;--mu:#6b7569;--bd:#e1e4de;--g:#1e9e4a;--gd:#17803b;--red:#c62828}
+/* Tema claro fijo: respeta la identidad visual aprobada. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 16px 96px;max-width:520px;margin:auto;-webkit-font-smoothing:antialiased}
+h1{font-size:19px;font-weight:600;margin:6px 0 16px;letter-spacing:-.2px}
+h1:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);margin-right:9px;vertical-align:1px}
+.big{width:100%;padding:20px 10px;font-size:20px;font-weight:600;color:#fff;background:var(--g);border:0;border-radius:14px;transition:transform .1s,background .15s}
+.big:active{transform:scale(.98);background:var(--gd)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:14px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mu);margin:12px 0 5px}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);outline:0}
+input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(30,158,74,.15)}
+.two{display:flex;gap:10px}.two>div{flex:1}
+img.prev{width:100%;border-radius:10px;max-height:200px;object-fit:cover}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:8px 14px;border-radius:20px;border:1px solid var(--g);background:none;color:var(--tx);font-size:15px}
+.st{font-size:13px;color:var(--mu);margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--bd);gap:10px}
+.row:first-child{border-top:0}
+.row img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.row b{font-size:16px;font-weight:600}.row small{color:var(--mu)}
+.x{min-width:42px;min-height:42px;display:inline-grid;place-items:center;flex:none;background:none;border:0;color:var(--mu);font-size:20px}
+.sec{background:none;border:1px solid var(--bd);color:var(--tx);padding:12px;border-radius:10px;width:100%;margin-top:10px;font-size:15px;font-weight:500}
+.sec:active{background:var(--bg)}
+h3{margin:16px 0 4px;font-size:14px;font-weight:600;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:9px 2px 8px;background:none;border:0;color:var(--mu);font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--g);font-weight:600}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mu);margin:-6px 0 12px}.hdr button{background:none;border:1px solid var(--bd);color:var(--tx);padding:6px 12px;border-radius:8px;font-size:13px}.hide{display:none}
+.cli{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--bd)}
+.cli:first-child{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--mu)}
+.dot.ok{background:var(--g)}.dot.bad{background:var(--red)}
+.cli .i{flex:1;min-width:0}
+.cli .i b{display:block;font-size:15px;font-weight:600}
+.cli .i small{display:block;color:var(--mu);font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cli .i small.bad{color:var(--red)}
+.pay{height:34px;padding:0 12px;font-size:13px;font-weight:500;background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px}
+.cli .pay{min-width:72px;min-height:42px;flex:none}
+.ic{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;display:inline-grid;place-items:center;background:none;border:0;color:var(--mu);font-size:20px;line-height:1;border-radius:8px}
+.ic:active{background:var(--bg)}
+.menu{border:1px solid var(--bd);border-radius:10px;margin:0 0 10px;overflow:hidden;background:var(--card)}
+.menu button{display:block;width:100%;padding:11px 14px;background:none;border:0;border-top:1px solid var(--bd);color:var(--tx);font-size:14px;text-align:left}
+.menu button:first-child{border-top:0}
+.menu button.del{color:var(--red)}
+
+/* Renovación visual inicial — solo presentación, sin tocar la lógica */
+:root{
+ --bg:#f2f5f1;--card:#ffffff;--tx:#17231b;--mu:#647267;--bd:#dce5dc;
+ --g:#237a43;--gd:#195d34;--red:#b83232;--accent:#e8f2e9;
+}
+/* Tema claro fijo: no adaptar la paleta al modo oscuro del dispositivo. */
+body{max-width:1080px;padding:24px 22px 112px;line-height:1.5}
+h1{font-size:25px;font-weight:750;letter-spacing:-.6px;margin:8px 0 22px}
+h1:before{width:11px;height:11px;margin-right:11px}
+.card{border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 3px 14px rgba(20,45,25,.045)}
+.big{border-radius:13px;background:linear-gradient(135deg,var(--g),var(--gd));box-shadow:0 5px 13px rgba(35,122,67,.16);letter-spacing:.2px}
+.big:active{filter:brightness(.94)}
+.sec{border-radius:12px;background:var(--card);transition:background .15s,border-color .15s}
+.sec:hover,.menu button:hover{background:var(--accent);border-color:var(--g)}
+input,select{border-radius:12px;min-height:46px}
+input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(35,122,67,.13)}
+label{font-weight:650;letter-spacing:.1px;margin-top:15px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.65px;font-weight:750;color:var(--mu);margin:20px 0 8px}
+.st{line-height:1.55}
+.row{padding:14px 2px}
+.row b,.cli .i b{font-weight:700}
+.chip{border-radius:999px;background:var(--accent);font-weight:650}
+nav{justify-content:center;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -5px 22px rgba(10,30,15,.06)}
+nav button{max-width:190px;padding:11px 8px 9px;font-size:12px;gap:5px}
+nav button svg{width:23px;height:23px}
+nav button.on{background:var(--accent);border-radius:12px;margin:5px 3px}
+.hdr{padding:10px 13px;background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:0 0 16px}
+.hdr button,.pay{border-radius:9px;font-weight:650}
+.menu{border-radius:13px}
+.menu button{padding:13px 15px}
+button{cursor:pointer; -webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid rgba(35,122,67,.35);outline-offset:2px}
+a{color:var(--g);font-weight:650}
+@media(min-width:760px){
+ body{width:100%;max-width:1100px;padding-left:30px;padding-right:30px}
+ #v-cargar,#v-resumen,#v-plat,#v-cuenta,#v-datos{max-width:100%;margin:0 auto}
+ #v-cargar .card,#v-resumen>.card,#v-plat>.card,#v-cuenta>.card,#v-datos>.card{padding:24px}
+ nav{padding-left:max(20px,calc((100vw - 900px)/2));padding-right:max(20px,calc((100vw - 900px)/2))}
+}
+@media(max-width:520px){
+ body{padding:12px 12px 100px}
+ h1{font-size:22px;margin-bottom:17px}
+ .card{padding:16px;border-radius:16px;margin-top:14px}
+ nav button{font-size:10px}
+}
+
+
+/* Ajustes de distribución para pantallas amplias y accesibilidad */
+@media(min-width:760px){
+ #v-datos:not(.hide),#v-plat:not(.hide),#v-cuenta:not(.hide){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;align-items:start;
+ }
+ #v-datos>.card,#v-plat>.card,#v-cuenta>.card{margin-top:0;min-width:0}
+ #v-datos>.card:last-child{grid-column:1/-1}
+ #v-cuenta>#cBanner{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* Pulido responsive: evita desbordes y mejora el uso táctil en celulares */
+.two{align-items:end}
+.two>div{min-width:0}
+.two input,.two select{min-width:0}
+.card,.row,.cli{min-width:0}
+button{min-height:42px}
+nav button{min-height:54px}
+input[type=checkbox],input[type=radio]{accent-color:var(--g)}
+input::placeholder{color:var(--mu);opacity:.72}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:380px){
+ .two{flex-direction:column;align-items:stretch;gap:2px}
+ .two>div{width:100%}
+ .hdr{flex-wrap:wrap}
+ .hdr button{margin-left:auto}
+ nav button{min-width:0;padding-left:1px;padding-right:1px;font-size:9px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+}
+@media(min-width:760px){
+ .row,.cli{gap:16px}
+ .row img{width:56px;height:56px}
+}
+
+
+/* Jerarquía visual del panel y los reportes generados dinámicamente */
+#resDuenoBox,#repLoteBox{border-top:1px solid var(--bd);margin-top:18px;padding-top:16px}
+#resDuenoBox h3,#repLoteBox h3{margin-top:20px}
+#resDuenoBox>div[style*="font-size:28px"],#repLoteBox>div[style*="font-size:28px"]{
+ color:var(--gd);font-size:clamp(27px,4vw,34px)!important;
+ letter-spacing:-.8px;line-height:1.15;margin:8px 0 4px;
+}
+#resDuenoBox .row,#repLoteBox .row{padding:13px 10px;border-radius:10px}
+#resDuenoBox .row:nth-child(even),#repLoteBox .row:nth-child(even){background:var(--bg)}
+#resDuenoBox .chip,#repLoteBox .chip{min-height:38px}
+#stockBox{padding-bottom:4px}
+#stockBox .row b:last-child{font-variant-numeric:tabular-nums}
+#listaC .row,#listaIng .row,#listaM .row,#listaEq .row{overflow-wrap:anywhere}
+@media(max-width:520px){
+ #resDuenoBox,#repLoteBox{margin-top:14px;padding-top:13px}
+ #resDuenoBox .row,#repLoteBox .row{padding:12px 7px}
+}
+
+
+/* Acceso y flujo de carga: jerarquía clara sin alterar campos ni comportamiento */
+#v-auth,#v-nueva{padding-top:clamp(18px,6vh,64px)}
+#v-auth>.card,#v-nueva>.card{max-width:560px;margin-left:auto;margin-right:auto;padding:clamp(20px,4vw,30px)}
+#v-auth h3,#v-nueva h3{color:var(--gd);text-transform:none;letter-spacing:0;font-size:16px}
+#v-auth input:not([type=checkbox]),#v-nueva input{background:var(--card)}
+#aAcepto{accent-color:var(--g)}
+#v-auth #aMsg,#v-nueva #nMsg{display:block;min-height:1.5em;margin-top:10px}
+#v-cargar>#btnFoto{min-height:64px;font-size:18px}
+#v-cargar>#sinFoto{max-width:420px;display:block;margin-left:auto;margin-right:auto}
+#v-cargar>#form{border-color:color-mix(in srgb,var(--g) 35%,var(--bd))}
+#v-cargar>#form .prev{display:block;background:var(--bg);min-height:44px}
+#v-cargar>#form #guardar{min-height:54px}
+#v-cargar> .card:not(#form){margin-top:20px}
+#v-cargar #lista:empty:after{content:"Todavía no hay cargas para mostrar.";display:block;color:var(--mu);font-size:14px;padding:12px 0}
+@media(min-width:760px){
+ #v-cargar{max-width:860px;margin:0 auto}
+ #v-cargar>#btnFoto{max-width:520px;display:block;margin:0 auto}
+ #v-cargar>#form{max-width:860px;margin:18px auto 0}
+ #v-cargar>#sinFoto{margin-top:10px}
+}
+@media(max-width:520px){
+ #v-auth,#v-nueva{padding-top:12px}
+ #v-auth>.card,#v-nueva>.card{padding:18px}
+}
+
+/* Panel principal: nueva presentación usando exclusivamente los datos y controles existentes */
+.dashboard-shell{padding:clamp(16px,2.5vw,28px)!important;background:transparent;border:0;box-shadow:none}
+.dashboard-heading{margin:2px 0 22px}
+.dashboard-kicker,.dashboard-panel-label{font-size:11px;font-weight:800;letter-spacing:1.15px;color:var(--g)}
+.dashboard-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}
+.dashboard-heading p{margin:0;color:var(--mu);font-size:14px}
+.dashboard-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:stretch}
+.dashboard-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.dashboard-panel{min-width:0;padding:20px;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 4px 16px rgba(20,45,25,.045)}
+.dashboard-panel h3{margin:8px 0 10px;text-transform:none;letter-spacing:-.15px;font-size:16px;color:var(--tx)}
+.dashboard-panel label{margin-top:13px}
+.dashboard-period{background:linear-gradient(145deg,var(--card),var(--accent))}
+.dashboard-period .dashboard-total{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.7px;line-height:1.2;color:var(--gd);margin-top:18px}
+.dashboard-note{font-size:12px;color:var(--mu);line-height:1.5;margin-top:5px}
+.dashboard-stock #stockBox h3{margin:0 0 10px;font-size:15px}
+.dashboard-stock #stockBox .row{padding:13px 2px}
+.dashboard-stock #stockBox .row b:last-child{font-size:clamp(18px,2vw,22px)!important;color:var(--gd);font-weight:800}
+.dashboard-breakdown .row{padding:12px 4px}
+.dashboard-history{margin-top:16px}
+.dashboard-history h3{margin-bottom:4px}
+.dashboard-history #listaC{margin-top:10px}
+#v-resumen #alertasBox,#v-resumen #resDuenoBox,#v-resumen #repLoteBox{padding:18px 20px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 4px 16px rgba(20,45,25,.04)}
+#v-resumen #alertasBox h3,#v-resumen #resDuenoBox h3,#v-resumen #repLoteBox h3{margin-top:0}
+#v-resumen #resDuenoBox,#v-resumen #repLoteBox{border-top:1px solid var(--bd)}
+#v-resumen .dashboard-shell>.dashboard-heading{padding:2px 2px 0}
+@media(max-width:680px){
+ .dashboard-shell{padding:4px!important}
+ .dashboard-overview,.dashboard-breakdown{grid-template-columns:minmax(0,1fr);gap:12px}
+ .dashboard-panel{padding:17px;border-radius:16px}
+ .dashboard-heading{margin:4px 2px 17px}
+ .dashboard-history{margin-top:12px}
+ #v-resumen #alertasBox,#v-resumen #resDuenoBox,#v-resumen #repLoteBox{padding:15px;margin-bottom:12px}
+}
+
+
+/* Carga directa: formulario visible como en la referencia seleccionada */
+.load-form{display:block!important;margin-top:12px;padding:18px 17px;border-radius:18px}
+.load-photo-action{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:13px}
+.load-photo-action .sec{flex:1 1 190px;width:auto;margin:0;background:var(--card);font-size:13px;padding:10px}
+.load-photo-action .chip{font-size:12px;white-space:nowrap}
+.load-form-head h3{font-size:17px;color:var(--tx);text-transform:none;letter-spacing:-.2px;margin:4px 0}
+.load-form-head p{margin:0 0 10px;color:var(--mu);font-size:13px}
+#v-cargar #cancel{margin-top:8px}
+
+/* Pantalla de carga: operación rápida, jerarquía clara y campos originales intactos */
+.load-heading{margin:4px 0 20px;padding:4px 2px}
+.load-heading h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}
+.load-heading p,.load-form-head p,.load-history-head p{margin:0;color:var(--mu);font-size:14px}
+.load-status{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border:1px solid var(--bd);border-radius:11px;background:var(--card);font-size:12px;color:var(--mu)}
+.load-status-dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--accent);flex:none}
+.load-capture{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center;padding:20px;background:linear-gradient(145deg,var(--card),var(--accent));border:1px solid color-mix(in srgb,var(--g) 24%,var(--bd));border-radius:18px;box-shadow:0 4px 16px rgba(20,45,25,.045)}
+.load-capture-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--accent);color:var(--gd);font-size:25px}
+.load-capture-copy{min-width:0}.load-capture-copy b,.load-capture-copy span{display:block}.load-capture-copy b{font-size:16px;color:var(--tx)}.load-capture-copy span{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.45}
+.load-capture #btnFoto,.load-capture #sinFoto{grid-column:1/-1;width:100%;max-width:none;margin-top:12px}
+.load-capture #sinFoto{margin-top:0}
+#v-cargar>#form{max-width:900px;margin:18px auto 0;padding:clamp(18px,3vw,28px);border-color:color-mix(in srgb,var(--g) 35%,var(--bd));border-radius:18px}
+.load-form-head{margin-bottom:18px}.load-form-head h3{font-size:19px;text-transform:none;letter-spacing:-.3px;color:var(--tx);margin:6px 0}
+#v-cargar #form .prev{max-height:240px;object-fit:contain;margin:0 auto 12px}
+#v-cargar #form #st{min-height:1.5em;margin:8px 0}
+.load-field-primary{padding:16px;margin:16px 0;background:var(--bg);border:1px solid var(--bd);border-radius:14px}
+.load-field-primary label{margin:0 0 8px;font-size:14px;color:var(--tx)}
+.load-litres-wrap{position:relative}.load-litres-wrap input{height:62px;padding:10px 48px 10px 14px;background:var(--card);font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--gd)}
+.load-litres-wrap span{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:750;color:var(--mu);pointer-events:none}
+.load-optional{margin-top:6px;align-items:flex-start}.load-optional>div{min-width:0;flex:1}
+#v-cargar #leerH{font-size:12px;padding:7px 12px}
+#v-cargar #guardar{min-height:56px}
+.load-history{margin-top:18px!important}.load-history-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.load-history-head h3{font-size:18px;text-transform:none;letter-spacing:-.3px;color:var(--tx);margin:5px 0 3px}.load-history-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:var(--gd);font-size:23px;flex:none}
+#v-cargar #lista .row{padding:14px 4px;border-top:1px solid var(--bd)}
+#v-cargar #lista .row:first-child{border-top:0}
+#v-cargar #lista .row small{line-height:1.55}
+@media(min-width:760px){#v-cargar{max-width:900px;margin:0 auto}.load-capture{grid-template-columns:52px minmax(0,1fr) minmax(220px,.8fr)}.load-capture #btnFoto{grid-column:3;grid-row:1/3;margin:0;min-height:58px}.load-capture #sinFoto{grid-column:1/-1;margin-top:12px}.load-optional{gap:18px}}
+@media(max-width:520px){.load-heading{margin:2px 2px 16px}.load-capture{padding:16px;border-radius:16px}.load-capture-icon{width:44px;height:44px}.load-optional{flex-direction:column;gap:2px}.load-optional>div{width:100%}.load-field-primary{padding:13px}.load-history{padding:16px!important}}
+
+/* Datos del campo: organización de gestión y herramientas */
+.data-heading{margin:4px 2px 20px}.data-heading h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}.data-heading p,.data-card-head p,.data-subhead p{margin:0;color:var(--mu);font-size:13px;line-height:1.5}
+#v-datos .data-card{padding:clamp(17px,2.5vw,24px);border-radius:17px;margin-top:14px;border:1px solid var(--bd);box-shadow:0 3px 14px rgba(20,45,25,.035)}
+.data-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.data-card-head h3{font-size:18px;letter-spacing:-.3px;text-transform:none;color:var(--tx);margin:5px 0 4px}.data-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--accent);color:var(--gd);font-size:22px;flex:none}
+.data-note{padding:11px 13px;margin:0 0 14px;border-radius:11px;background:var(--bg);border:1px solid var(--bd);color:var(--mu);font-size:12px;line-height:1.55}
+.data-add-row{display:flex;align-items:stretch;gap:9px;margin:10px 0 12px}.data-add-row input{min-width:0;flex:1}.data-add-row button{white-space:nowrap;flex:none}
+.data-subhead{padding-top:16px;margin-top:15px;border-top:1px solid var(--bd)}.data-subhead h4{font-size:14px;color:var(--tx);margin:0 0 4px}.data-subhead p{font-size:12px;margin-bottom:9px}
+.data-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.data-tools-grid .data-card{margin-top:0!important;min-width:0}.data-tool .data-card-head{min-height:88px}.data-tool label{margin-top:8px}.data-tool button{width:100%;margin-top:10px}.data-info{margin-top:14px!important}
+#v-datos #campoInfo,#v-datos #listaM,#v-datos #listaSitios,#v-datos #listaIng,#v-datos #listaEq{min-width:0}#v-datos #listaM>*,#v-datos #listaSitios>*,#v-datos #listaIng>*,#v-datos #listaEq>*{max-width:100%}
+@media(max-width:620px){.data-tools-grid{grid-template-columns:1fr}.data-tool .data-card-head{min-height:0}.data-add-row{gap:7px}.data-add-row button{padding:0 11px!important;font-size:12px}}
+
+/* Plataforma: panel administrativo con jerarquía comercial */
+.platform-heading{margin:4px 2px 20px}.platform-heading h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}.platform-heading p,.platform-card-head p,.platform-subhead p{margin:0;color:var(--mu);font-size:13px;line-height:1.5}
+#v-plat .platform-card{padding:clamp(17px,2.5vw,24px);border-radius:17px;margin-top:14px;border:1px solid var(--bd);box-shadow:0 3px 14px rgba(20,45,25,.035)}.platform-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.platform-card-head h3{font-size:18px;letter-spacing:-.3px;text-transform:none;color:var(--tx);margin:5px 0 4px}.platform-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--accent);color:var(--gd);font-size:23px;font-weight:800;flex:none}
+.platform-input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.platform-input-grid>div{min-width:0}.platform-cot-row{display:flex;gap:9px;align-items:stretch}.platform-cot-row input{min-width:0;flex:1}.platform-cot-row button{flex:none;white-space:nowrap}.platform-summary{margin:12px 0!important;padding:10px 12px;border-radius:10px;background:var(--bg)}.platform-activation .data-note{margin-bottom:15px}.platform-help{display:block;margin-top:5px;color:var(--mu);font-size:11px}.platform-subhead{padding-top:15px;margin-top:16px;border-top:1px solid var(--bd)}.platform-subhead h4{font-size:14px;color:var(--tx);margin:0 0 4px}.platform-subhead p{font-size:12px;margin-bottom:9px}
+#v-plat #pCodigos,#v-plat #pVence,#v-plat #pClientes,#v-plat #pPagos{min-width:0;overflow-wrap:anywhere}#v-plat #pTotal{padding:10px 12px;border-radius:10px;background:var(--bg);margin-bottom:10px}
+@media(max-width:520px){.platform-input-grid{grid-template-columns:1fr;gap:4px}.platform-cot-row{gap:7px}.platform-cot-row button{padding:0 10px!important;font-size:12px}.platform-card-head{margin-bottom:13px}}
+
+/* Mi cuenta: estado de suscripción y pagos claros */
+.account-heading{margin:4px 2px 20px}.account-heading h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.8px;margin:7px 0 6px;color:var(--tx)}.account-heading p{margin:0;color:var(--mu);font-size:13px;line-height:1.5}
+#v-cuenta .account-card{padding:clamp(17px,2.5vw,24px);border-radius:17px;margin-top:14px;border:1px solid var(--bd);box-shadow:0 3px 14px rgba(20,45,25,.035)}#v-cuenta .account-card h3{font-size:17px;letter-spacing:-.2px;text-transform:none;color:var(--tx);margin:0 0 10px}.account-section-kicker{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--g);margin-bottom:5px}.account-section-title{margin-bottom:12px!important}
+#v-cuenta #cEstado{border-left:4px solid var(--g)}#v-cuenta #cEstado .st,#v-cuenta #cMonto .st,#v-cuenta #cPagar .st,#v-cuenta #cContacto .st{line-height:1.6}#v-cuenta #cMonto>div:nth-child(2){letter-spacing:-.7px;color:var(--gd)}#v-cuenta #cPagar .row{align-items:center;padding:13px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);margin:12px 0}#v-cuenta #cPagar .big{width:100%;min-height:54px}#v-cuenta #cPagos .row{padding:12px 0;border-top:1px solid var(--bd)}#v-cuenta #cPagos .row:first-child{border-top:0}#v-cuenta #cContacto a{color:var(--gd);font-weight:650}#v-cuenta .account-alert{padding:16px;border-radius:14px;background:var(--card)}
+@media(max-width:520px){#v-cuenta .account-card{padding:16px!important}}
+
+
+
+
+
+/* Acceso, registro y recuperación: experiencia de entrada clara */
+.auth-heading{max-width:900px;margin:clamp(20px,6vh,64px) auto 22px;padding:0 2px}
+.auth-heading h2{font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-1px;margin:8px 0;color:var(--tx)}
+.auth-heading p{max-width:560px;margin:0;color:var(--mu);font-size:14px;line-height:1.6}
+#v-auth,#v-nueva{max-width:960px;margin:0 auto;padding:0 4px}
+#v-auth>.card.auth-card,#v-nueva>.card.auth-card{max-width:none;margin:0 0 16px;padding:clamp(19px,3vw,28px);border-radius:19px;border:1px solid var(--bd);box-shadow:0 5px 20px rgba(20,45,25,.05)}
+.auth-card-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.auth-card-head>div{min-width:0}
+.auth-card-head h3{margin:3px 0 4px!important;color:var(--tx)!important;font-size:18px!important;text-transform:none!important;letter-spacing:-.3px!important}
+.auth-card-head p{margin:0;color:var(--mu);font-size:12px;line-height:1.5}
+.auth-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--accent);color:var(--gd);font-size:23px;font-weight:800}
+.auth-card label:not(.auth-terms){margin:14px 0 6px;font-size:12px;font-weight:750;color:var(--mu)}
+.auth-card input:not([type=checkbox]){min-height:49px;background:var(--bg)}
+.auth-card .big{min-height:54px}
+.auth-help{margin-top:9px;line-height:1.55}
+.auth-register{border-color:color-mix(in srgb,var(--g) 28%,var(--bd))!important;background:linear-gradient(160deg,var(--card),var(--accent))}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:19px 0 5px;color:var(--mu);font-size:10px;font-weight:800;letter-spacing:.8px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--bd)}
+.auth-terms{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0!important;color:var(--tx)!important;font-size:12px!important;font-weight:500!important;line-height:1.55}
+.auth-terms input{width:21px;height:21px;min-height:21px;flex:none;margin:0;accent-color:var(--g)}
+.auth-register-button{min-height:50px;margin-top:16px;font-weight:750}
+#v-auth #aMsg,#v-nueva #nMsg{display:block;min-height:1.5em;margin-top:10px;line-height:1.5}
+.auth-reset{max-width:620px!important}
+@media(min-width:760px){
+ #v-auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+ #v-auth>.auth-heading{grid-column:1/-1;width:100%;margin:28px auto 0}
+ #v-auth>.auth-card{width:100%;margin:0!important}
+ #v-nueva>.auth-heading{margin-top:42px}
+ #v-nueva>.auth-reset{margin-left:0!important}
+}
+@media(max-width:520px){
+ .auth-heading{margin:18px 2px 17px}
+ .auth-heading h2{font-size:28px}
+ #v-auth,#v-nueva{padding:0}
+ #v-auth>.card.auth-card,#v-nueva>.card.auth-card{padding:18px;border-radius:16px}
+}
+
+
+/* La clase hide debe prevalecer sobre la grilla de escritorio */
+#v-auth.hide,#v-nueva.hide{display:none!important}
+
+/* Informes: pantalla independiente, jerarquía clara y espacio de lectura */
+.reports-heading{max-width:1080px;margin:8px auto 20px;padding:4px 2px}
+.reports-heading h2{font-size:clamp(27px,3.4vw,36px);line-height:1.12;letter-spacing:-.8px;margin:7px 0}
+.reports-heading p{max-width:720px;margin:0;color:var(--mu);font-size:14px;line-height:1.6}
+#v-informes{max-width:1080px;margin:0 auto}
+#v-informes .reports-card{padding:0;margin:14px 0;border:0;background:transparent;box-shadow:none}
+#v-informes #resDuenoBox,#v-informes #repLoteBox{display:block;min-width:0}
+/* Informes y estadísticas: lectura rápida de resultados y trazabilidad */
+#v-informes #resDuenoBox,#v-informes #repLoteBox{
+ display:block;min-width:0;padding:clamp(18px,2.5vw,26px);margin:16px 0 0;
+ background:var(--card);border:1px solid var(--bd);border-radius:18px;
+ box-shadow:0 4px 18px rgba(20,45,25,.045);border-top:1px solid var(--bd);
+}
+#v-informes #resDuenoBox>h3,#v-informes #repLoteBox>h3{
+ display:flex;align-items:center;gap:9px;margin:0 0 15px;
+ color:var(--tx);font-size:19px;font-weight:800;letter-spacing:-.35px;
+ text-transform:none;
+}
+#v-informes #resDuenoBox>h3:before{content:"↗";display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--gd);font-size:19px}
+#v-informes #repLoteBox>h3:before{content:"▤";display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent);color:var(--gd);font-size:18px}
+#v-informes #resDuenoBox>div[style*="font-size:28px"],#v-informes #repLoteBox>div[style*="font-size:28px"]{
+ display:block;padding:15px 17px;margin:12px 0 5px;border-radius:14px;
+ background:linear-gradient(135deg,var(--accent),var(--bg));
+ color:var(--gd);font-size:clamp(28px,4vw,36px)!important;font-weight:850!important;
+ letter-spacing:-1px;line-height:1.15;
+}
+#v-informes #resDuenoBox>.st,#v-informes #repLoteBox>.st{line-height:1.6;font-size:13px!important}
+#v-informes #resDuenoBox h3:not(:first-child),#v-informes #repLoteBox h3:not(:first-child){
+ margin:21px 0 8px;padding-top:15px;border-top:1px solid var(--bd);
+ color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.8px;
+}
+#v-informes #resDuenoBox .chips,#v-informes #repLoteBox .chips{gap:8px}
+#v-informes #resDuenoBox .chip,#v-informes #repLoteBox .chip{
+ min-height:40px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:750;
+}
+#v-informes #resDuenoBox .row,#v-informes #repLoteBox .row{
+ align-items:center;gap:12px;padding:13px 10px;border-top:1px solid var(--bd);
+ border-radius:10px;
+}
+#v-informes #resDuenoBox .row:nth-child(even),#v-informes #repLoteBox .row:nth-child(even){background:var(--bg)}
+#v-informes #resDuenoBox .row>div:first-child,#v-informes #repLoteBox .row>div:first-child{min-width:0;overflow-wrap:anywhere}
+#v-informes #resDuenoBox .row b,#v-informes #repLoteBox .row b{font-size:14px}
+#v-informes #resDuenoBox .row small,#v-informes #repLoteBox .row small{display:inline-block;margin-top:3px;color:var(--mu);font-size:12px;line-height:1.45}
+#v-informes #repLoteBox label{margin:14px 0 6px;color:var(--mu);font-size:12px;font-weight:750}
+#v-informes #repLoteBox select,#v-informes #repLoteBox input{background:var(--bg);min-height:46px}
+#v-informes #repLoteBox input{font-variant-numeric:tabular-nums}
+#v-informes #repLoteBox>div[style*="pérdida"],#v-informes #repLoteBox>div[style*="Cobro"]{
+ padding:13px 14px;margin-top:12px;border:1px solid var(--bd);border-radius:12px;
+ background:var(--bg);line-height:1.6;
+}
+@media(max-width:680px){
+ #v-informes #resDuenoBox,#v-informes #repLoteBox{padding:16px;margin-top:12px;border-radius:16px}
+ #v-informes #resDuenoBox>div[style*="font-size:28px"],#v-informes #repLoteBox>div[style*="font-size:28px"]{padding:14px;font-size:29px!important}
+ #v-informes #resDuenoBox .row,#v-informes #repLoteBox .row{padding:12px 7px}
+}
+
+@media(max-width:680px){.reports-heading{margin:5px 2px 16px}.reports-heading h2{font-size:27px}#v-informes .reports-card{padding:15px;margin:12px 0;border-radius:16px}}
+
+
+/* Datos del campo: separar operación y herramientas para reducir la carga visual */
+.data-subnav{display:flex;gap:8px;padding:5px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.data-subnav button{flex:1;min-width:0;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--mu);font-size:13px;font-weight:750}
+.data-subnav button.on{background:var(--accent);color:var(--gd)}
+.data-management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.data-management-grid>.data-card{margin-top:0!important;min-width:0}
+.data-management-grid>.data-overview{grid-column:1/-1}
+.data-tools-page{max-width:900px;margin:0 auto}
+.data-tools-page .data-tools-grid{margin-top:0}
+.data-tools-page>.data-card{margin-top:14px!important}
+@media(min-width:760px){#v-datos:not(.hide){display:block!important}}
+@media(max-width:620px){.data-management-grid{grid-template-columns:1fr;gap:12px}.data-management-grid>.data-overview{grid-column:auto}.data-subnav button{padding:10px 7px;font-size:12px}}
+
+/* Plataforma: separar configuración de la gestión de clientes y cobros */
+.platform-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.platform-stat{min-width:0;padding:14px 15px;background:var(--card);border:1px solid var(--bd);border-radius:15px;box-shadow:0 3px 12px rgba(20,45,25,.035)}
+.platform-stat-label{display:block;color:var(--mu);font-size:11px;font-weight:750;letter-spacing:.45px;text-transform:uppercase;line-height:1.35}
+.platform-stat-value{display:block;margin-top:7px;color:var(--gd);font-size:clamp(20px,3vw,27px);font-weight:850;letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere}
+.platform-stat-note{display:block;margin-top:4px;color:var(--mu);font-size:11px;line-height:1.4}
+@media(min-width:620px){.platform-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.platform-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.platform-subnav{display:flex;gap:8px;padding:5px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.platform-subnav button{flex:1;min-width:0;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--mu);font-size:13px;font-weight:750}
+.platform-subnav button.on{background:var(--accent);color:var(--gd)}
+.platform-pane-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.platform-pane-grid>.platform-card{margin-top:0!important;min-width:0}
+.platform-client-list,.platform-payments{grid-column:1/-1}
+@media(min-width:760px){#v-plat:not(.hide){display:block!important}}
+@media(max-width:620px){.platform-pane-grid{grid-template-columns:1fr;gap:12px}.platform-client-list,.platform-payments{grid-column:auto}.platform-subnav button{padding:10px 7px;font-size:12px}}
+
+/* Mi cuenta: separar suscripción activa de historial y soporte */
+.account-subnav{display:flex;gap:8px;padding:5px;margin:0 0 16px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.account-subnav button{flex:1;min-width:0;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--mu);font-size:13px;font-weight:750}
+.account-subnav button.on{background:var(--accent);color:var(--gd)}
+#accountSubscription>.account-card,#accountHistory>.account-card{margin-top:12px}
+@media(max-width:520px){.account-subnav button{padding:10px 7px;font-size:12px}}
+/* Cargas: separar el registro del historial para evitar una pantalla larga */
+.load-subnav{display:flex;gap:8px;padding:5px;margin:0 0 16px;border:1px solid var(--bd);border-radius:13px;background:var(--card)}
+.load-subnav button{flex:1;min-height:42px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--mu);font-family:inherit;font-size:13px;font-weight:650;line-height:1.2}
+.load-subnav button.on{background:var(--accent);color:var(--gd);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 20%,transparent)}
+#loadRegisterPane,#loadHistoryPane{min-width:0}
+/* Mantener ocultas las subpantallas aunque su layout use CSS Grid */
+.data-management-grid.hide,.platform-pane-grid.hide{display:none!important}
+
+.cli .i small{white-space:normal;overflow-wrap:anywhere;word-break:normal;overflow:visible;text-overflow:clip}
+/* Formularios de clientes: las acciones no se comprimen en móviles estrechos */
+#pClientes div[style*="display:flex"][style*="margin-top:10px"]{flex-wrap:wrap}
+#pClientes div[style*="display:flex"][style*="margin-top:10px"] button{flex:1 1 120px;min-width:0;min-height:42px;white-space:normal}
+@media(max-width:360px){#pClientes div[style*="display:flex"][style*="margin-top:10px"] button{flex-basis:100%}}
+/* Edición de cargas: mantener Guardar y Cancelar accesibles en móviles */
+#listaC div[style*="display:flex"][style*="margin-top:10px"]{flex-wrap:wrap}
+#listaC div[style*="display:flex"][style*="margin-top:10px"] button{flex:1 1 120px;min-width:0;min-height:42px;white-space:normal}
+@media(max-width:360px){#listaC div[style*="display:flex"][style*="margin-top:10px"] button{flex-basis:100%}}
+/* Listas administrativas: texto y acciones se reorganizan sin perder controles */
+#listaM .row>div,#listaIng .row>div,#listaC .row>div,#pPagos .row>div{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+#listaM .row,#listaIng .row,#listaC .row,#pPagos .row{min-width:0;gap:8px}
+#listaM .row .x,#listaIng .row .x,#listaC .row .x,#pPagos .row .x{flex:0 0 42px}
+#listaC .row[style*="display:block"]{display:block;min-width:0}
+#listaC .row[style*="display:block"] .two{gap:10px}
+#listaC .row[style*="display:block"]>div[style*="display:flex"]{flex-wrap:wrap}
+#listaC .row[style*="display:block"]>div[style*="display:flex"] button{flex:1 1 120px;min-width:0;white-space:normal}
+@media(max-width:390px){
+ #listaM .row,#listaIng .row,#listaC .row,#pPagos .row{flex-wrap:wrap}
+ #listaM .row>div,#listaIng .row>div,#listaC .row>div,#pPagos .row>div{flex-basis:calc(100% - 4px)}
+ #listaC .row[style*="display:block"] .two{flex-direction:column;align-items:stretch}
+}
+@media(max-width:360px){
+ #listaC .row[style*="display:block"]>div[style*="display:flex"] button{flex-basis:100%}
+}
+/* Clientes: dar espacio al nombre y evitar comprimir Pago y opciones */
+@media(max-width:390px){
+ .cli{flex-wrap:wrap;gap:7px}
+ .cli .i{flex:1 1 calc(100% - 20px);min-width:0}
+ .cli .pay{margin-left:15px;flex:1 1 110px}
+ .cli .ic{flex:0 0 42px}
+}
+/* Formularios administrativos: botones con foco visible y área táctil consistente */
+#pClientes button:focus-visible,#listaC button:focus-visible,#listaM button:focus-visible,#listaIng button:focus-visible,#pPagos button:focus-visible{outline:3px solid rgba(35,122,67,.35);outline-offset:2px}
+/* Filas dinámicas: el texto largo no debe empujar botones fuera de pantalla */
+.row>div{min-width:0;overflow-wrap:anywhere}
+/* Listas de gestión: permitir que las acciones se acomoden en celulares angostos */
+#listaSitios .row>div[style*="display:flex"]{min-width:0;flex-wrap:wrap;align-items:center;gap:8px}
+#listaSitios .row>div[style*="display:flex"]>b{min-width:0;overflow-wrap:anywhere}
+#listaSitios .row .chip{max-width:100%;white-space:normal;line-height:1.25}
+ 
+/* Hero: retirar el tractor ilustrado y dejar visible la fotografía de campo */
+.dashboard-hero-art,.dashboard-hero-art span,.dashboard-hero-art i{display:none!important}
+/* Se elimina una declaración CSS incompleta que anulaba los estilos siguientes. */
+/* Barra superior de marca inspirada en la referencia elegida */
+body{padding-top:0}
+h1{position:relative;margin:0 -22px 16px;padding:15px 22px 14px;background:#07532c;color:#fff;font-size:23px;font-weight:800;letter-spacing:-.5px}
+h1:before{background:#55c477;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+#v-resumen .dashboard-heading{display:none}
+@media(max-width:520px){h1{margin-left:-16px;margin-right:-16px;padding:14px 18px;font-size:21px}}
+/* Panel visual: composición de referencia Gasoil Campo */
+.dashboard-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:158px;margin:0 0 15px;padding:22px 22px 18px;overflow:hidden;border-radius:20px;background:linear-gradient(90deg,rgba(3,43,22,.42),rgba(7,61,31,.10)),url(data:image/jpeg;base64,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) center/cover no-repeat;color:#fff;isolation:isolate}
+.dashboard-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(4,39,21,.16),transparent 78%),radial-gradient(ellipse at 82% 100%,rgba(184,213,126,.3),transparent 45%)}
+.dashboard-hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:37px;background:linear-gradient(180deg,transparent,#123e25 85%);opacity:.7}
+.dashboard-hero-copy{display:flex;flex-direction:column;max-width:66%;gap:6px}
+.dashboard-hero-tag{font-size:10px;letter-spacing:1.3px;font-weight:850;color:#c3e5c8}
+.dashboard-hero-copy strong{font-size:clamp(22px,5vw,30px);line-height:1.05;letter-spacing:-.8px}
+.dashboard-hero-copy small{font-size:12px;line-height:1.4;color:#e0eee2;max-width:260px}
+.dashboard-hero-art{display:none;position:absolute;right:5px;bottom:8px;width:42%;height:94%;display:flex;align-items:flex-end;justify-content:center}
+.dashboard-hero-art span{font-size:clamp(76px,20vw,132px);line-height:1;filter:drop-shadow(0 8px 5px rgba(0,0,0,.25));transform:translateY(4px)}
+.dashboard-hero-art i{position:absolute;left:0;right:0;bottom:3px;height:18px;border-radius:50%;background:rgba(5,35,17,.35);filter:blur(7px)}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 15px}
+.dashboard-kpi{min-width:0;padding:14px 14px 13px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 3px 12px rgba(20,45,25,.04)}
+.dashboard-kpi-top{display:flex;align-items:center;gap:7px;color:var(--mu);font-size:11px;font-weight:750;line-height:1.3}
+.dashboard-kpi-icon{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:8px;background:var(--accent);color:var(--gd);font-size:15px}
+.dashboard-kpi strong{display:block;margin-top:8px;color:var(--tx);font-size:clamp(21px,5vw,27px);font-weight:850;letter-spacing:-.8px;line-height:1.1;overflow-wrap:anywhere}
+.dashboard-kpi small{display:block;margin-top:4px;color:var(--mu);font-size:10px;line-height:1.35}
+.dashboard-chart-panel{margin:0 0 15px;padding:17px 16px 14px;background:var(--card);border:1px solid var(--bd);border-radius:17px;box-shadow:0 3px 12px rgba(20,45,25,.04)}
+.dashboard-chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.dashboard-chart-head h3{margin:4px 0 0;color:var(--tx);font-size:16px;text-transform:none;letter-spacing:-.2px}
+.dashboard-chart-unit{color:var(--mu);font-size:10px}
+.dashboard-week-chart{height:138px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;align-items:end;padding-top:13px}
+.dashboard-day{height:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.dashboard-day-value{font-size:9px;color:var(--mu);font-weight:700;white-space:nowrap}
+.dashboard-day-track{height:86px;width:min(100%,28px);display:flex;align-items:flex-end;justify-content:center;border-radius:7px 7px 3px 3px;background:var(--bg);overflow:hidden}
+.dashboard-day-bar{width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#42a85f,#176c37)}
+.dashboard-day-label{font-size:10px;color:var(--mu);font-weight:650}
+.dashboard-alerts-slot #alertasBox{margin:0 0 15px;padding:15px 16px;background:var(--card);border:1px solid var(--bd);border-radius:17px}
+.dashboard-alerts-slot #alertasBox h3{margin:0 0 7px;color:var(--gd)}
+.dashboard-alerts-slot #alertasBox .row{font-size:12px}
+.dashboard-overview{margin-top:0}
+.dashboard-period .dashboard-total{color:var(--gd)}
+@media(max-width:420px){.dashboard-hero{min-height:145px;padding:18px 16px}.dashboard-hero-art{right:-5px;width:43%}.dashboard-kpis{gap:8px}.dashboard-kpi{padding:12px 11px}.dashboard-kpi strong{font-size:22px}.dashboard-week-chart{gap:5px}}
+
+/* Cisterna moderna de acero: recurso vectorial integrado, sin imágenes externas */
+.tank-stock-list{display:grid;gap:12px}
+.tank-stock-card{display:grid;grid-template-columns:minmax(112px,42%) 1fr;align-items:center;gap:13px;padding:12px;border:1px solid var(--line,#dfe7e1);border-radius:16px;background:linear-gradient(145deg,#fff,#f5f8f5);margin:10px 0}
+.tank-stock-visual{display:flex;align-items:center;justify-content:center;min-width:0;min-height:104px;border-radius:12px;background:linear-gradient(145deg,#eef4ef,#e2ebe5);overflow:hidden}
+.tank-stock-visual svg{display:block;width:100%;height:auto;max-height:124px}
+.tank-stock-info{min-width:0}
+.tank-stock-info strong{display:block;font-size:15px;line-height:1.25;color:var(--ink,#173126)}
+.tank-stock-litres{display:block;margin-top:7px;font-size:clamp(19px,5vw,25px);font-weight:850;letter-spacing:-.6px;color:var(--gd,#14783c);font-variant-numeric:tabular-nums}
+.tank-stock-caption{display:block;margin-top:3px;font-size:12px;color:var(--muted,#68756d)}
+.tank-stock-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.tank-stock-actions button{margin:0!important}
+.dashboard-stock .tank-stock-card{grid-template-columns:minmax(100px,39%) 1fr}
+@media(max-width:360px){.tank-stock-card,.dashboard-stock .tank-stock-card{grid-template-columns:1fr}.tank-stock-visual{min-height:100px}.tank-stock-visual svg{max-height:112px}}
+
+.load-save-feedback{margin:12px 0;padding:16px 18px;border:1px solid var(--bd);border-radius:14px;background:var(--card);font-weight:700;line-height:1.5}
+.load-save-feedback.success{color:#176b38;background:#e8f4eb;border-color:#b9d9c2}
+.load-save-feedback.pending{color:#79551a;background:#fff7df;border-color:#ead79a}
+.load-save-feedback.error{color:#a52828;background:#fff0f0;border-color:#efb7b7}
+#otraCarga{width:100%;min-height:52px;margin:0 0 14px;font-weight:700}
+#guardar:disabled{opacity:.72;cursor:wait}
+
+/* Equipos: acciones compactas y consistentes */
+.eq-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e7eee8;min-width:0}
+.eq-item-info{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;min-width:0}
+.eq-item-info b{overflow-wrap:anywhere;color:#203b2a;font-size:14px}
+.eq-item-info small{color:#6b7d70;font-size:12px}
+.eq-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto}
+.eq-action{appearance:none;border:1px solid #d7e5da;background:#f5faf6;color:#28633b;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:600;line-height:1.2;min-height:34px;white-space:nowrap}
+.eq-action.eq-delete{color:#a33b35;background:#fff8f7;border-color:#efd8d5}
+.eq-edit{flex:1 1 100%;min-width:0;margin-top:8px}
+.eq-edit-actions{display:flex;gap:7px;margin-top:8px}
+.eq-edit-actions .eq-action{min-width:82px}
+@media(max-width:520px){.eq-item{align-items:flex-start;flex-wrap:wrap;gap:8px}.eq-actions{width:100%;justify-content:flex-start;padding-left:0}.eq-action{padding:7px 10px}.eq-edit{flex-basis:100%}}
+@media(min-width:700px){.eq-item{padding:14px 4px}.eq-actions{gap:8px}.eq-action{padding:8px 12px;font-size:13px}}
+</style></head><body>
+<h1>Gasoil Campo</h1>
+<div id="hdr" class="hdr hide"><span id="quien"></span><span id="est" role="status" aria-live="polite" aria-atomic="true"></span><button id="salir">Salir</button></div>
+<section id="v-auth" class="hide">
+<div class="auth-heading"><div class="dashboard-kicker">GASOIL CAMPO</div><h2>Tu campo, bajo control.</h2><p>Ingresá a tu cuenta o registrá un nuevo campo para empezar.</p></div>
+<div class="card auth-card">
+<div class="auth-card-head"><span class="auth-icon">↗</span><div><div class="dashboard-kicker">ACCESO</div><h3>Ingresar a Gasoil Campo</h3><p>Usá el email y la contraseña de tu cuenta.</p></div></div>
+<label for="aMail">Email</label><input id="aMail" type="email" aria-required="true" autocomplete="username" placeholder="tu@email.com">
+<label for="aPass">Contraseña</label><input id="aPass" type="password" aria-required="true" autocomplete="current-password" placeholder="Tu contraseña">
+<button class="big" id="aIng" style="margin-top:16px;padding:16px;font-size:17px">INGRESAR</button>
+<button class="sec" id="aOlvide">Olvidé mi contraseña</button>
+<div class="st auth-help">Si no recordás tu clave, podés solicitar un enlace para crear una nueva.</div>
+</div>
+<div class="card auth-card auth-register">
+<div class="auth-card-head"><span class="auth-icon">＋</span><div><div class="dashboard-kicker">NUEVA CUENTA</div><h3>Registrar un campo</h3><p>Completá los datos según el tipo de acceso que recibiste.</p></div></div>
+<label for="aCode">Código de invitación</label><input id="aCode" placeholder="Para maquinistas · Ej: EUFEMIA" autocapitalize="characters">
+<div class="auth-divider"><span>O BIEN, SI SOS EL PATRÓN</span></div>
+<label for="aAct">Código de activación</label><input id="aAct" placeholder="Código entregado al contratar" autocapitalize="characters" autocomplete="off">
+<label for="aCampo">Nombre del campo</label><input id="aCampo" placeholder="Ej: La Eufemia">
+<label class="auth-terms"><input id="aAcepto" type="checkbox" aria-required="true"><span>Acepto los <a href="terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.</span></label>
+<button class="sec auth-register-button" id="aReg">Crear cuenta</button>
+<div class="st" id="aMsg" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+</section>
+<section id="v-nueva" class="hide">
+<div class="auth-heading"><div class="dashboard-kicker">SEGURIDAD DE LA CUENTA</div><h2>Elegí una nueva contraseña.</h2><p>Ingresá tu nueva clave y confirmala para recuperar el acceso.</p></div>
+<div class="card auth-card auth-reset">
+<div class="auth-card-head"><span class="auth-icon">⌑</span><div><div class="dashboard-kicker">RECUPERACIÓN</div><h3>Actualizar contraseña</h3><p>La contraseña debe tener al menos seis caracteres.</p></div></div>
+<label for="nPass">Contraseña nueva</label><input id="nPass" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+<label for="nPass2">Repetir contraseña</label><input id="nPass2" type="password" minlength="6" autocomplete="new-password" placeholder="Volvé a escribirla">
+<button class="big" id="nGuardar" style="margin-top:18px;padding:16px;font-size:17px">GUARDAR CONTRASEÑA</button>
+<div class="st" id="nMsg" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+</section>
+<section id="v-cargar" class="hide">
+<div class="load-heading">
+ <div class="dashboard-kicker">REGISTRO DE COMBUSTIBLE</div>
+ <h2>Nueva carga</h2>
+ <p>Registrá el combustible de cada equipo de forma rápida y ordenada.</p>
+ <div class="load-status"><span class="load-status-dot"></span> El registro queda guardado en este celular si no hay señal.</div>
+</div>
+<div class="load-subnav" role="group" aria-label="Secciones de cargas">
+ <button type="button" class="on" id="loadTabRegistro" data-loadpane="registro" aria-controls="loadRegisterPane" aria-pressed="true">Nueva carga</button>
+ <button type="button" id="loadTabHistorial" data-loadpane="historial" aria-controls="loadHistoryPane" aria-pressed="false">Historial</button>
+</div>
+<div id="loadRegisterPane" aria-labelledby="loadTabRegistro">
+<div id="saveFeedback" class="load-save-feedback hide" role="status" aria-live="polite" aria-atomic="true"></div>
+<button type="button" class="sec hide" id="otraCarga">＋ Registrar otra carga</button>
+<div class="card load-form" id="form">
+ <div class="load-form-head"><div class="dashboard-kicker">DETALLE DE LA OPERACIÓN</div><h3>Datos de la carga</h3><p>Completá los datos y revisalos antes de guardar.</p></div>
+ <div class="load-photo-action"><button class="sec" id="btnFoto" type="button">📷 Leer desde foto (comprobante / surtidor)</button><input type="file" id="file" accept="image/*" capture="environment" class="hide" aria-label="Foto del surtidor para leer litros u horómetro"><button class="chip" id="sinFoto" type="button">Nueva carga manual</button></div>
+ <img class="prev" id="prev" alt="">
+ <div class="st" id="st" role="status" aria-live="polite" aria-atomic="true"></div>
+ <div class="load-field-primary"><label for="litros">Litros cargados</label><div class="load-litres-wrap"><input id="litros" type="number" aria-required="true" required min="0.01" inputmode="decimal" step="0.01" placeholder="0.00"><span>L</span></div><div class="chips" id="chips"></div></div>
+ <div id="sitioBox" class="hide"><label for="sitioSel">Campo</label><select id="sitioSel"></select></div>
+ <label for="equipo">Equipo</label>
+ <select id="equipoSel" aria-required="true" class="hide" aria-label="Seleccionar equipo"> </select>
+ <input id="equipo" aria-required="true" list="equipos" placeholder="Ej: Tractor JD 6110" autocomplete="off">
+ <datalist id="equipos"></datalist>
+ <div class="two load-optional">
+  <div><label for="horo">Horómetro (opcional)</label><input id="horo" type="number" min="0" inputmode="decimal" step="0.1" placeholder="Horas"><button class="chip" id="leerH" type="button" style="margin-top:6px">📷 Leer horómetro</button></div>
+  <div><label for="lote">Lote / labor (opcional)</label><input id="lote" list="lotes" placeholder="Ej: Lote 3 siembra" autocomplete="off"><datalist id="lotes"></datalist></div>
+ </div>
+ <label for="fecha">Fecha y hora</label><input id="fecha" type="datetime-local" required>
+ <button class="big" id="guardar" style="margin-top:20px;padding:16px;font-size:17px">✔ GUARDAR CARGA</button>
+ <button class="sec" id="cancel">Limpiar formulario</button>
+</div>
+</div>
+<div id="loadHistoryPane" class="hide" aria-labelledby="loadTabHistorial">
+<div class="card load-history"><div class="load-history-head"><div><div class="dashboard-kicker">ACTIVIDAD RECIENTE</div><h3>Mis cargas</h3><p>Últimos registros de este dispositivo.</p></div><span class="load-history-mark">↻</span></div><div id="lista"></div></div>
+</div>
+</section>
+<section id="v-resumen" class="hide">
+<div class="card dashboard-shell">
+<div class="dashboard-heading">
+  <div class="dashboard-kicker">CONTROL DE COMBUSTIBLE</div>
+  <h2>Panel de control</h2>
+  <p>Un resumen claro del movimiento de gasoil de tu campo.</p>
+</div>
+<div class="dashboard-hero">
+ <div class="dashboard-hero-copy"><span class="dashboard-hero-tag">GESTIÓN AGROPECUARIA</span><strong>Tu campo,<br>siempre bajo control.</strong><small>Combustible, maquinaria y costos en un solo lugar.</small></div>
+ <div class="dashboard-hero-art" aria-hidden="true"><span>🚜</span><i></i></div>
+</div>
+<div id="dashboardKpis" class="dashboard-kpis" aria-label="Indicadores del campo"></div>
+<div class="dashboard-chart-panel"><div class="dashboard-chart-head"><div><span class="dashboard-panel-label">CONSUMO RECIENTE</span><h3>Consumo semanal</h3></div><span class="dashboard-chart-unit">Litros por día</span></div><div id="dashboardWeekChart" class="dashboard-week-chart"></div></div>
+<div id="dashboardAlerts" class="dashboard-alerts-slot"></div>
+<div class="dashboard-overview">
+  <div class="dashboard-panel dashboard-period">
+    <div class="dashboard-panel-label">ACTIVIDAD DEL PERÍODO</div>
+    <label for="mes">Período</label><select id="mes"></select>
+    <div id="fBox" class="hide"><label for="fSitio">Campo</label><select id="fSitio"></select></div>
+    <div id="resTot" class="dashboard-total st"></div>
+    <div class="dashboard-note">Cargas registradas en el período seleccionado.</div>
+  </div>
+  <div class="dashboard-panel dashboard-stock">
+    <div id="stockBox"></div>
+  </div>
+</div>
+<div class="dashboard-breakdown">
+  <div class="dashboard-panel">
+    <div class="dashboard-panel-label">RENDIMIENTO</div>
+    <h3>Por maquinista y equipo</h3><div id="porQ"></div>
+  </div>
+  <div class="dashboard-panel">
+    <div class="dashboard-panel-label">TRAZABILIDAD</div>
+    <h3>Por lote / labor</h3><div id="porLote"></div>
+  </div>
+</div>
+<div class="dashboard-panel dashboard-history">
+  <div class="dashboard-panel-label">MOVIMIENTOS</div>
+  <h3>Cargas del período</h3>
+  <div class="dashboard-note">Podés editar o borrar las cargas sincronizadas.</div>
+  <div id="listaC"></div>
+</div>
+</div>
+</section>
+<section id="v-informes" class="hide">
+<div class="reports-heading"><div class="dashboard-kicker">ANÁLISIS DE COMBUSTIBLE</div><h2>Informes y estadísticas</h2><p>Revisá el consumo por período, equipo, maquinista y lote. Compará el costo del gasoil con lo que cobrás por cada trabajo.</p></div>
+<div class="card reports-card" id="resumenReportCard"></div>
+<div class="card reports-card" id="loteReportCard"></div>
+</section>
+<section id="v-plat" class="hide">
+ <div class="platform-heading"><div class="dashboard-kicker">CENTRO DE ADMINISTRACIÓN</div><h2>Plataforma</h2><p>Administrá precios, activaciones, clientes y cobranzas.</p></div>
+ <div id="platformStats" class="platform-stats" aria-label="Resumen de la plataforma"></div>
+  <div class="platform-subnav" role="group" aria-label="Secciones de plataforma">
+  <button type="button" class="on" id="platformTabConfig" data-ppane="configuracion" aria-controls="platformConfig" aria-pressed="true">Resumen</button>
+  <button type="button" id="platformTabClients" data-ppane="clientes" aria-controls="platformClients" aria-pressed="false">Clientes</button>
+  <button type="button" id="platformTabPayments" data-ppane="cobros" aria-controls="platformPaymentsPane" aria-pressed="false">Cobros</button>
+ </div>
+ <div id="platformConfig" class="platform-pane-grid" aria-labelledby="platformTabConfig">
+  <div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">CONFIGURACIÓN COMERCIAL</div><h3>Precio y cotización</h3><p>Definí el precio mensual y el tipo de cambio de referencia.</p></div><span class="platform-icon">$</span></div>
+  <div class="platform-input-grid"><div><label for="aPrecio">Precio mensual (USD)</label><input id="aPrecio" type="number" inputmode="decimal"></div><div><label for="aTipo">Dólar a usar</label><select id="aTipo"><option value="oficial">Oficial</option><option value="blue">Blue</option><option value="bolsa">MEP</option><option value="tarjeta">Tarjeta</option><option value="mayorista">Mayorista</option></select></div></div>
+  <label for="aCot">Cotización ($ por dólar)</label><div class="platform-cot-row"><input id="aCot" type="number" inputmode="decimal"><button class="sec" id="aTraer" style="margin-top:0;width:auto;padding:0 14px">Traer de hoy</button></div>
+  <div id="aResumen" class="st platform-summary" style="font-size:15px"></div><button class="sec" id="aGuardar">Guardar precio y tipo de dólar</button></div>
+  <div class="card platform-card platform-activation"><div class="platform-card-head"><div><div class="dashboard-kicker">ALTAS DE CLIENTES</div><h3>Código de activación</h3><p>Generá códigos para habilitar nuevas cuentas.</p></div><span class="platform-icon">⌁</span></div>
+  <div class="data-note">Entregá el código al cliente cuando el pago esté confirmado. Cada código permite crear una sola cuenta de patrón.</div>
+  <div class="platform-input-grid"><div><label for="pMax">Cantidad de usuarios</label><input id="pMax" type="number" inputmode="numeric" value="3"></div><div><label for="pDias">Vigencia en días</label><input id="pDias" type="number" inputmode="numeric" value="30"><span class="platform-help">Dejá vacío si no tiene vencimiento.</span></div></div>
+  <button class="big" id="pCrear" style="margin-top:16px;padding:15px;font-size:16px">＋ Generar código</button><div class="platform-subhead"><h4>Códigos sin usar</h4><p>Activaciones disponibles.</p></div><div id="pCodigos"></div></div>
+ </div>
+ <div id="platformClients" class="platform-pane-grid hide" aria-labelledby="platformTabClients">
+  <div class="card platform-card"><div class="platform-card-head"><div><div class="dashboard-kicker">SEGUIMIENTO</div><h3>Vencimientos</h3><p>Cuentas que vencen dentro de 7 días o ya vencidas.</p></div><span class="platform-icon">◷</span></div><div id="pVence"></div></div>
+  <div class="card platform-card platform-client-list"><div class="platform-card-head"><div><div class="dashboard-kicker">CARTERA</div><h3>Clientes</h3><p>Listado y estado de las cuentas registradas.</p></div><span class="platform-icon">♧</span></div><div id="pClientes"></div></div>
+ </div>
+ <div id="platformPaymentsPane" class="platform-pane-grid hide" aria-labelledby="platformTabPayments">
+  <div class="card platform-card platform-payments"><div class="platform-card-head"><div><div class="dashboard-kicker">COBRANZAS</div><h3>Pagos</h3><p>Resumen de ingresos y movimientos de pago.</p></div><span class="platform-icon">↗</span></div><div id="pTotal" class="st"></div><div id="pPagos"></div></div>
+ </div>
+</section>
+<section id="v-cuenta" class="hide">
+ <div class="account-heading"><div class="dashboard-kicker">MI SUSCRIPCIÓN</div><h2>Mi cuenta</h2><p>Consultá el estado de tu servicio, el importe y tus pagos.</p></div>
+ <div id="cBanner" class="card hide account-alert" style="margin-top:0;border-color:#c62828"></div>
+ <div class="account-subnav" role="group" aria-label="Secciones de mi cuenta">
+  <button type="button" class="on" id="accountTabSubscription" data-apane="suscripcion" aria-controls="accountSubscription" aria-pressed="true">Mi suscripción</button>
+  <button type="button" id="accountTabHistory" data-apane="historial" aria-controls="accountHistory" aria-pressed="false">Pagos y ayuda</button>
+ </div>
+ <div id="accountSubscription" aria-labelledby="accountTabSubscription">
+  <div class="card account-card account-status" id="cEstado"></div>
+  <div class="card account-card" id="cMonto"></div>
+  <div class="card account-card account-payment" id="cPagar"></div>
+ </div>
+ <div id="accountHistory" class="hide" aria-labelledby="accountTabHistory">
+  <div class="card account-card"><div class="account-section-kicker">HISTORIAL</div><h3 class="account-section-title">Mis pagos</h3><div id="cPagos"></div></div>
+  <div class="card account-card" id="cContacto"></div>
+ </div>
+</section>
+<section id="v-datos" class="hide">
+ <div class="data-heading"><div class="dashboard-kicker">CONFIGURACIÓN Y CONTROL</div><h2>Datos del campo</h2><p>Administrá la operación diaria y las herramientas de gestión.</p></div>
+ <div class="data-subnav" role="group" aria-label="Secciones de datos">
+  <button type="button" class="on" id="dataTabManagement" data-dpane="gestion" aria-controls="datosGestion" aria-pressed="true">Gestión del campo</button>
+  <button type="button" id="dataTabTools" data-dpane="herramientas" aria-controls="datosHerramientas" aria-pressed="false">Herramientas</button>
+ </div>
+ <div id="datosGestion" class="data-management-grid" aria-labelledby="dataTabManagement">
+  <div class="card data-card data-overview"><div class="data-card-head"><div><div class="dashboard-kicker">TU OPERACIÓN</div><h3>Campo y equipo de trabajo</h3><p>Información general y personas que participan de las tareas.</p></div><span class="data-icon">⌂</span></div><div id="campoInfo" class="st"></div><div class="data-subhead"><h4>Equipo de trabajo</h4><p>Miembros y maquinistas habilitados.</p></div><div id="listaM"></div></div>
+  <div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">ABASTECIMIENTO</div><h3>Campos y cisternas</h3><p>Controlá los ingresos de combustible y el stock disponible.</p></div><span class="data-icon">▤</span></div><div class="data-note">Cada campo tiene su cisterna. Al registrar una carga, el stock se descuenta automáticamente.</div><div class="data-add-row"><input id="nuevoSitio" aria-label="Nombre del nuevo campo" placeholder="Ej: Campo Norte" autocomplete="off"><button class="sec" id="addSitio" style="margin-top:0;width:auto;padding:0 16px">Agregar campo</button></div><div id="listaSitios"></div><div class="data-subhead"><h4>Movimientos de cisterna</h4><p>Ingresos y movimientos registrados.</p></div><div id="listaIng"></div></div>
+  <div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">PARQUE DE MAQUINARIA</div><h3>Equipos del campo</h3><p>Unificá los nombres para evitar errores al registrar cargas.</p></div><span class="data-icon">⚙</span></div><div class="data-note">Los maquinistas podrán elegir los equipos de esta lista al cargar combustible.</div><label for="eqSitio">Asignar equipo al campo</label><select id="eqSitio"></select><div class="data-add-row"><input id="nuevoEq" aria-label="Nombre del nuevo equipo" placeholder="Ej: John Deere 6110" autocomplete="off"><button class="sec" id="addEq" style="margin-top:0;width:auto;padding:0 16px">Agregar equipo</button></div><div id="listaEq"></div></div>
+ </div>
+ <div id="datosHerramientas" class="data-tools-page hide" aria-labelledby="dataTabTools">
+  <div class="data-tools-grid">
+   <div class="card data-card data-tool"><div class="data-card-head"><div><div class="dashboard-kicker">ANÁLISIS</div><h3>Exportar a Excel</h3><p>Descargá las cargas del campo con litros y gasto estimado en pesos, si configuraste un precio por litro.</p></div><span class="data-icon">⇩</span></div><label for="xPer">Período del informe</label><select id="xPer"><option value="mes">Este mes</option><option value="otro">Elegir otro mes…</option><option value="todo">Todo el historial</option></select><input id="xMes" type="month" class="hide" style="margin-top:8px" aria-label="Mes del informe"><button class="sec" id="csv">⬇ Exportar a Excel</button><div class="st" id="xSt" role="status" aria-live="polite" aria-atomic="true"></div></div>
+   <div class="card data-card data-tool"><div class="data-card-head"><div><div class="dashboard-kicker">SEGURIDAD DE DATOS</div><h3>Backup</h3><p>Protegé tus registros y recuperalos si cambiás de celular.</p></div><span class="data-icon">▣</span></div><div class="data-note">Guardá una copia en WhatsApp o en tu nube para tenerla disponible cuando la necesites.</div><button class="sec" id="exp">⬇ Exportar backup (.json)</button><button class="sec" id="imp2">⬆ Importar backup</button><div class="st" id="backupSt" role="status" aria-live="polite" aria-atomic="true"></div><input type="file" id="imp" accept=".json,application/json" class="hide" aria-label="Archivo de copia de seguridad para importar"></div>
+  </div>
+  <div class="card data-card"><div class="data-card-head"><div><div class="dashboard-kicker">HERRAMIENTAS OFFLINE</div><h3>Lectura de fotos (OCR)</h3><p>Prepará el reconocimiento de imágenes para usarlo sin internet.</p></div><span class="data-icon">▧</span></div><div class="data-note">Hacelo una vez con señal. La aplicación descarga el motor y lo guarda en el celular.</div><button class="sec" id="prep">Preparar OCR offline</button><div class="st" id="ocrst" role="status" aria-live="polite" aria-atomic="true"></div></div>
+  <div class="card data-info"><div class="st" id="info"></div></div>
+ </div>
+</section>
+<nav class="hide" aria-label="Navegación principal">
+<button data-v="cargar" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h6"/></svg>Cargar</button>
+<button data-v="resumen"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Panel</button>
+<button data-v="informes"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l3-4 3 2 5-7"/></svg>Informes</button>
+<button data-v="plat" id="nPlat" class="hide"><svg viewBox="0 0 24 24"><path d="M3 18h18M4 18 3 7l5 4 4-6 4 6 5-4-1 11"/></svg>Plataforma</button>
+<button data-v="cuenta" id="nCuenta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Cuenta</button>
+<button data-v="datos"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Datos</button>
+</nav>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onerror="void 0"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" onerror="void 0"></script>
+<script src="app.js"></script>
+<script src="admin-v43.js"></script>
+<script src="plat.js"></script>
+<script src="cuenta.js"></script>
+<script src="instalar.js"></script>
+<script src="pago.js"></script>
+<script src="alertas-v3.js"></script>
+<script src="resumen.js"></script>
+<script src="panel-design.js"></script>
+<script src="reporte.js"></script>
+<script>arrancar();</script></body></html>
