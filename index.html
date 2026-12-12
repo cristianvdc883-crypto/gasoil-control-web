@@ -536,6 +536,20 @@ h1:before{background:#55c477;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
 .load-save-feedback.error{color:#a52828;background:#fff0f0;border-color:#efb7b7}
 #otraCarga{width:100%;min-height:52px;margin:0 0 14px;font-weight:700}
 #guardar:disabled{opacity:.72;cursor:wait}
+
+/* Equipos: acciones compactas y consistentes */
+.eq-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e7eee8;min-width:0}
+.eq-item-info{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;min-width:0}
+.eq-item-info b{overflow-wrap:anywhere;color:#203b2a;font-size:14px}
+.eq-item-info small{color:#6b7d70;font-size:12px}
+.eq-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto}
+.eq-action{appearance:none;border:1px solid #d7e5da;background:#f5faf6;color:#28633b;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:600;line-height:1.2;min-height:34px;white-space:nowrap}
+.eq-action.eq-delete{color:#a33b35;background:#fff8f7;border-color:#efd8d5}
+.eq-edit{flex:1 1 100%;min-width:0;margin-top:8px}
+.eq-edit-actions{display:flex;gap:7px;margin-top:8px}
+.eq-edit-actions .eq-action{min-width:82px}
+@media(max-width:520px){.eq-item{align-items:flex-start;flex-wrap:wrap;gap:8px}.eq-actions{width:100%;justify-content:flex-start;padding-left:0}.eq-action{padding:7px 10px}.eq-edit{flex-basis:100%}}
+@media(min-width:700px){.eq-item{padding:14px 4px}.eq-actions{gap:8px}.eq-action{padding:8px 12px;font-size:13px}}
 </style></head><body>
 <h1>Gasoil Campo</h1>
 <div id="hdr" class="hdr hide"><span id="quien"></span><span id="est" role="status" aria-live="polite" aria-atomic="true"></span><button id="salir">Salir</button></div>
