@@ -68,9 +68,14 @@ Deno.serve(async(req)=>{
    await admin.from("pedidos_pago").update({estado:"error"}).eq("id",pedido.id);
    return out({error:"Mercado Pago no pudo preparar el checkout de prueba."},502);
   }
-  await admin.from("pedidos_pago").update({mp_order_id:String(mpData.id)}).eq("id",pedido.id);
-  const checkout=mpData.sandbox_init_point||mpData.init_point;
-  if(!checkout)return out({error:"Mercado Pago no devolvió una dirección de checkout."},502);
+  const {error:oe}=await admin.from("pedidos_pago").update({mp_order_id:String(mpData.id)}).eq("id",pedido.id);
+  if(oe){
+   console.error("Could not save Mercado Pago preference id",oe.message);
+   return out({error:"No se pudo registrar el checkout de prueba."},500);
+  }
+  // Never fall back to init_point: that could direct a test user to a live checkout.
+  const checkout=mpData.sandbox_init_point;
+  if(!checkout)return out({error:"Mercado Pago no devolvió el enlace de checkout de prueba. No se habilitará un enlace productivo."},502);
   return out({checkout_url:checkout,pedido:pedido.id,modo:"prueba",monto,moneda:"ARS"});
  }catch(e){console.error("smart-processor",e);return out({error:String((e as Error)?.message||"No se pudo preparar el pago.")},500)}
 });
