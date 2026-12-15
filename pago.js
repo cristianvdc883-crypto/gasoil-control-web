@@ -3,9 +3,7 @@ const FN='smart-processor';
 const volverURL=()=>location.origin+location.pathname;
 
 async function pagar(tipo,btn){
-  alert('Los pagos con Mercado Pago están deshabilitados en esta versión de pruebas. No se realizará ningún cobro.');
-  return;
-  if(!navigator.onLine)return alert('Necesitás conexión a internet para pagar.');
+  if(!navigator.onLine)return alert('Necesitás conexión a internet para iniciar el pago de prueba.');
   const txt=btn.textContent;btn.disabled=true;btn.textContent='Preparando el pago…';
   try{
     const {data,error}=await sb.functions.invoke(FN,{body:{tipo,volver:volverURL()}});
@@ -30,9 +28,9 @@ function tarjeta(id,titulo,texto,boton,tipo){
 }
 
 const auth=document.getElementById('v-auth');
-if(auth)auth.appendChild(tarjeta('aContratar','¿Todavía no tenés cuenta?','Contratá la app pagando con Mercado Pago. Cuando se acredita el pago, te aparece tu código de activación al instante.','Contratar y pagar','nuevo'));
+if(auth)auth.appendChild(tarjeta('aContratar','¿Todavía no tenés cuenta?','Contratá la app en el entorno de prueba de Mercado Pago. No se aceptan pagos reales. Cuando se acredita el pago de prueba, aparece tu código de activación.','Contratar y pagar','nuevo'));
 const pc=document.getElementById('cPagar');
-if(pc&&pc.parentNode)pc.parentNode.insertBefore(tarjeta('cPagarMP','Pagar con Mercado Pago','Renová tu suscripción ahora: se acredita al instante, sin esperar a nadie.','Pagar y renovar','renovacion'),pc);
+if(pc&&pc.parentNode)pc.parentNode.insertBefore(tarjeta('cPagarMP','Pagar con Mercado Pago','Probá una renovación en el entorno sandbox. No se aceptan pagos reales.','Pagar y renovar','renovacion'),pc);
 
 function retorno(id){
   const ov=document.createElement('div');
