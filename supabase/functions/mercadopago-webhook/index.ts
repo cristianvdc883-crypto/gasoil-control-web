@@ -31,6 +31,14 @@ async function validSignature(req: Request, dataId: string, secret: string): Pro
   const v1 = parts.v1;
   if (!ts || !v1 || !requestId || !dataId) return false;
 
+  // Reject stale/future signatures to reduce replay risk. Mercado Pago examples
+  // use millisecond timestamps; accept seconds too for compatibility.
+  const rawTimestamp = Number(ts);
+  if (!Number.isFinite(rawTimestamp) || rawTimestamp <= 0) return false;
+  const timestampMs = rawTimestamp > 1e12 ? rawTimestamp : rawTimestamp * 1000;
+  const ageMs = Date.now() - timestampMs;
+  if (ageMs < -60_000 || ageMs > 5 * 60_000) return false;
+
   // Mercado Pago manifest format: id:<data.id>;request-id:<x-request-id>;ts:<ts>;
   const manifest = `id:${dataId.toLowerCase()};request-id:${requestId};ts:${ts};`;
   const key = await crypto.subtle.importKey(
