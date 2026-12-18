@@ -62,7 +62,7 @@ Deno.serve(async (req: Request) => {
 
   const accessToken = Deno.env.get("MP_ACCESS_TOKEN");
   const webhookSecret = Deno.env.get("MP_WEBHOOK_SECRET");
-  if (!accessToken || !accessToken.startsWith("APP_USR") || !webhookSecret) {
+  if (!accessToken || !accessToken.startsWith("TEST-") || !webhookSecret) {
     return json({ error: "Webhook todavía no configurado: faltan secretos de prueba." }, 503);
   }
 
