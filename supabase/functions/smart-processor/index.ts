@@ -8,7 +8,7 @@ Deno.serve(async(req)=>{
  if(req.method!=="POST")return out({error:"Método no permitido"},405);
  const token=Deno.env.get("MP_ACCESS_TOKEN")||"";
  // Hard stop: this endpoint is bound to the test Supabase project.
- if(!token.startsWith("TEST-"))return out({error:"Falta configurar el Access Token de prueba de Mercado Pago (TEST-)."},503);
+ if(!token.startsWith("APP_USR-"))return out({error:"Falta configurar el Access Token de prueba de Mercado Pago (APP_USR-)."},503);
  const url=Deno.env.get("SUPABASE_URL"),key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(!url||!key)return out({error:"Configuración interna incompleta."},503);
  try{
