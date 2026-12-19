@@ -32,7 +32,8 @@ jobs:
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
           const scripts = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map(x => x[1]);
-          const order = ['admin.js', 'alertas.js', 'resumen.js', 'panel-design.js', 'reporte.js'];
+          // Validate the versioned files actually loaded by index.html.
+          const order = ['admin-v43.js', 'alertas-v3.js', 'resumen.js', 'panel-design.js', 'reporte.js'];
           const positions = order.map(x => scripts.indexOf(x));
           if (positions.some(x => x < 0) || positions.some((x, i) => i && x <= positions[i - 1])) {
             throw new Error('Los módulos de administración y reportes no están en el orden requerido.');
@@ -56,10 +57,10 @@ jobs:
               !app.includes('Está pendiente de sincronización')) {
             throw new Error('Falta la protección contra doble toque o el estado del guardado.');
           }
-          const admin = fs.readFileSync('admin.js', 'utf8');
-          if (!admin.includes('function renderRes(){')) throw new Error('No se encontró renderRes en admin.js.');
+          const admin = fs.readFileSync('admin-v43.js', 'utf8');
+          if (!admin.includes('function renderRes(){')) throw new Error('No se encontró renderRes en admin-v43.js.');
           if (!admin.includes('const cisternaSvg=') || !admin.includes('tank-stock-visual')) {
-            throw new Error('No se encontró el componente visual de cisterna.');
+            throw new Error('No se encontró el componente visual de cisterna en admin-v43.js.');
           }
           console.log('Orden de módulos, indicadores y componente de cisterna verificados.');
           NODE
